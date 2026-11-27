@@ -10,9 +10,6 @@
     <title>کلبه جنگلی رامسر | افرا سفر</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         .cottage-page {
@@ -333,24 +330,27 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
+    <link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
     <script defer src="afra-theme.js?v=video20261119"></script>
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=trips-nav-20261125">
+  <link rel="stylesheet" href="afra-mobile-nav.css?v=trips-nav-20261125">
   <script defer src="afra-mobile-nav.js?v=1"></script>
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
 </head>
 
 <body data-afra-page="cottage.html">
@@ -631,64 +631,13 @@
         });
 
         cottageBookingForm.addEventListener("submit", event => {
-            event.preventDefault();
-
-            const checkin = cottageCheckin.value;
-            const checkout = cottageCheckout.value;
-            const guests = document.getElementById("cottageGuests").value;
-
-            if (checkin < today) {
-                alert("تاریخ ورود نمی‌تواند در گذشته باشد.");
-                return;
-            }
-
-            if (checkout <= checkin) {
-                alert("تاریخ خروج باید بعد از تاریخ ورود باشد.");
-                cottageCheckout.focus();
-                return;
-            }
-
-            const dateOptions = {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-                calendar: "persian"
-            };
-
-            const formattedCheckin = new Date(
-                checkin + "T12:00:00"
-            ).toLocaleDateString("fa-IR", dateOptions);
-
-            const formattedCheckout = new Date(
-                checkout + "T12:00:00"
-            ).toLocaleDateString("fa-IR", dateOptions);
-
-            const message =
-                "درخواست شما آماده است. " +
-                "ورود: " + formattedCheckin +
-                "، خروج: " + formattedCheckout +
-                "، تعداد مهمان: " + guests +
-                " نفر. برای تأیید موجودی و قیمت با ما تماس بگیرید.";
-
-            cottageMessage.textContent = message;
-            cottageMessage.style.display = "block";
-
-            const phoneMessage =
-                "سلام، برای کلبه جنگلی رامسر درخواست رزرو دارم. " +
-                "تاریخ ورود: " + formattedCheckin +
-                "، تاریخ خروج: " + formattedCheckout +
-                "، تعداد مهمان: " + guests + " نفر.";
-
-            const shareTarget = /^https?:$/.test(window.location.protocol) ? window.location.href : "https://t.me/";
-            cottageCall.href = "https://t.me/share/url?url=" + encodeURIComponent(shareTarget) + "&text=" + encodeURIComponent(phoneMessage);
-            cottageCall.target = "_blank";
-            cottageCall.rel = "noopener noreferrer";
-            cottageCall.textContent = "آماده‌سازی درخواست در تلگرام";
+          event.preventDefault();
+          location.assign("search.html");
         });
     </script>
 
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-platform.js?v=scenario-20261125"></script>
 <script defer src="afra-header.js?v=header20261119"></script>
 </body>
 </html>

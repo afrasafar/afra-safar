@@ -4,6 +4,15 @@
   const LABELS = Object.freeze({ villa: "ویلا", forest: "کلبه جنگلی", pool: "ویلا استخردار", luxury: "اقامتگاه لوکس" });
   const MIME = Object.freeze({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" });
   const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+  function readRate(value, label, optional = false) {
+    const raw = String(value ?? "").trim();
+    if (optional && raw === "") return null;
+    const amount = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(amount) || amount > 99999999999999) {
+      throw new Error(`${label} باید عدد صحیح بین صفر تا ۹۹٬۹۹۹٬۹۹۹٬۹۹۹٬۹۹۹ تومان باشد.`);
+    }
+    return amount;
+  }
   window.AfraAdminProperties = Object.freeze({ create({ root, esc, fa, money, query, table, badge, toast, failText, requireAdmin, refresh }) {
     const db = () => window.afraSupabase;
     const base = new URL(root || "./", location.href);
@@ -42,6 +51,7 @@
     }
     async function upload(file, status) {
       await validateFile(file);
+      file = await afraWatermarkPropertyPhoto(file);
       const user = await requireAdmin();
       const path = `${user.id}/${crypto.randomUUID()}.${MIME[file.type]}`;
       status.textContent = `در حال آپلود ${file.name}…`;
@@ -96,7 +106,9 @@
       <label class="field"><span>موقعیت / شهر</span><input class="input" name="location" maxlength="180" required value="${esc(record?.location || "")}"></label>
       <label class="field"><span>دسته‌بندی</span><select class="select" name="category" required>${options(category)}</select></label>
       <label class="field"><span>ظرفیت</span><input class="input" name="capacity" type="number" min="1" step="1" required value="${esc(record?.capacity ?? 2)}"></label>
-      <label class="field"><span>قیمت هر شب (تومان)</span><input class="input" name="price" type="number" min="0" step="1" required value="${esc(record?.price ?? 0)}"></label>
+      <label class="field"><span>قیمت اول هفته (تومان)</span><input class="input" name="price" type="number" min="0" max="99999999999999" step="1" required value="${esc(record?.price ?? 0)}"></label>
+      <label class="field"><span>قیمت آخر هفته (تومان)</span><input class="input" name="weekend_price" type="number" min="0" max="99999999999999" step="1" value="${esc(record?.weekend_price ?? "")}"></label>
+      <label class="field"><span>قیمت تعطیلات خاص (تومان)</span><input class="input" name="holiday_price" type="number" min="0" max="99999999999999" step="1" value="${esc(record?.holiday_price ?? "")}"></label>
       <label class="field"><span>آدرس عکس اصلی (اختیاری)</span><input class="input" name="image_url" inputmode="url" value="${esc(record?.image_url || "")}" placeholder="https://…"></label>
       <div class="field field-full"><label for="property-image-file">عکس اصلی از دستگاه</label><input class="input" id="property-image-file" name="image_file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small id="property-upload-status">JPG، PNG، WEBP یا AVIF؛ حداکثر ۸ مگابایت</small><img id="property-image-preview" class="admin-image-preview" alt="پیش‌نمایش عکس اصلی" ${cover ? `src="${esc(cover)}"` : "hidden"}></div>
       <div class="field field-full"><label for="property-gallery-files">عکس‌های گالری (اختیاری)</label><input class="input" id="property-gallery-files" name="gallery_files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><small id="property-gallery-status">حداکثر ۱۰ عکس در هر بار انتخاب؛ هر عکس حداکثر ۸ مگابایت</small><div id="property-gallery-pending" class="admin-gallery-grid" aria-live="polite"></div>
@@ -165,10 +177,11 @@
         const controls = [...form.querySelectorAll("input,select,textarea")]; controls.forEach(x => { x.disabled = true; });
         try {
           await requireAdmin();
-          const row = { title: String(value.get("title") || "").trim(), location: String(value.get("location") || "").trim(), category: value.get("category"), capacity: Number(value.get("capacity")), price: Number(value.get("price")), description: String(value.get("description") || "").trim(), image_url: String(value.get("image_url") || "").trim() || null, is_active: form.elements.is_active.checked, updated_at: new Date().toISOString() };
+          const row = { title: String(value.get("title") || "").trim(), location: String(value.get("location") || "").trim(), category: value.get("category"), capacity: Number(value.get("capacity")), price: readRate(value.get("price"), "قیمت اول هفته"),
+            weekend_price: readRate(value.get("weekend_price"), "قیمت آخر هفته", true),
+            holiday_price: readRate(value.get("holiday_price"), "قیمت تعطیلات خاص", true), description: String(value.get("description") || "").trim(), image_url: String(value.get("image_url") || "").trim() || null, is_active: form.elements.is_active.checked, updated_at: new Date().toISOString() };
           if (!row.title || !row.location || !Object.hasOwn(LABELS, row.category)) throw new Error("نام، موقعیت و دسته‌بندی اقامتگاه را درست وارد کنید.");
           if (!Number.isSafeInteger(row.capacity) || row.capacity < 1 || row.capacity > 2147483647) throw new Error("ظرفیت باید عدد صحیح بزرگ‌تر از صفر باشد.");
-          if (!Number.isSafeInteger(row.price) || row.price < 0) throw new Error("قیمت هر شب باید عدد صحیح صفر یا بیشتر باشد.");
           if (row.image_url && !imageURL(row.image_url)) throw new Error("آدرس عکس اصلی معتبر نیست.");
           if (chosen.length > 10) throw new Error("در هر بار حداکثر ۱۰ عکس گالری انتخاب کنید.");
           if (chosen.length) draft.pending = chosen.map(file => draft.pending.find(x => x.file === file) || { file, url: "" });

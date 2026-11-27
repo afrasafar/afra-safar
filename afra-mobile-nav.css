@@ -1,0 +1,60 @@
+/* Public bottom navigation, including the standalone booking pages. */
+.afra-mobile-nav { display: none; }
+
+@media (max-width: 767px) {
+  html body:has(> .afra-mobile-nav) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .afra-mobile-nav {
+    position: fixed;
+    z-index: 1000;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px max(5px, env(safe-area-inset-right, 0px))
+      calc(7px + env(safe-area-inset-bottom, 0px)) max(5px, env(safe-area-inset-left, 0px));
+    background: var(--afra-glass-bg-strong, var(--panel, #1a1a2e));
+    border-block-start: 1px solid var(--afra-glass-line, var(--line, rgba(255, 215, 0, .23)));
+    border-radius: 19px 19px 0 0;
+    box-shadow: 0 -12px 32px rgba(15,15,35, .15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  html body .afra-mobile-nav a {
+    display: grid;
+    grid-template-rows: 30px auto;
+    justify-items: center;
+    align-items: center;
+    gap: 3px;
+    min-height: 49px;
+    min-width: 0;
+    padding: 2px;
+    color: var(--afra-ui-muted, var(--muted, #aeb6c5)) !important;
+    text-decoration: none;
+    text-align: center;
+    font-size: clamp(9px, 2.5vw, 11px);
+    font-weight: 650;
+    line-height: 1.34;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .afra-mobile-nav__icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 30px;
+    border-radius: 999px;
+  }
+  .afra-mobile-nav__icon svg { width: 21px; height: 21px; }
+  html body .afra-mobile-nav [aria-current] { color: var(--afra-ui-ink, var(--ink, #f3f4f6)) !important; font-weight: 820; }
+  .afra-mobile-nav [aria-current] .afra-mobile-nav__icon,
+  .afra-mobile-nav a:focus-visible .afra-mobile-nav__icon {
+    background: var(--afra-action-gradient, var(--action, #ffd700));
+    color: var(--afra-on-accent, var(--bg, #0f0f23));
+  }
+
+  html body[data-afra-page="index.html"]:has(> .afra-mobile-nav) .mobile-contact { display: none !important; }
+  html body:has(.auth-modal.is-open, .afra-coupon-overlay.is-visible, dialog[open]) > .afra-mobile-nav { display: none; }
+}
+
+@media print { html body .afra-mobile-nav { display: none !important; } }

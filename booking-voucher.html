@@ -1,43 +1,64 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f0f23">
-  <meta name="description" content="مدرک معتبر رزرو">
-  <title>سند رزرو | افرا سفر</title>
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="no-referrer">
+  <title>سند رزرو | افراسفر</title>
   <link rel="icon" href="assets/afra-icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script id="afraThemeBootstrap">(function(){var p='dark';try{var v=localStorage.getItem('afra-theme-preference');if(v==='dark'||v==='light'||v==='auto')p=v;}catch(e){}var d=p==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-afra-theme',d);document.documentElement.setAttribute('data-afra-theme-choice',p);document.documentElement.style.colorScheme=d;})();</script>
-  <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
-  <script defer src="afra-theme.js?v=video20261119"></script>
+  <link rel="stylesheet" href="afra-checkout.css?v=scenario-20261125">
+  <link rel="stylesheet" href="afra-mobile-nav.css?v=trips-nav-20261125">
+  <script defer src="afra-mobile-nav.js?v=1"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase.js"></script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
-  <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
-<link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
-<script defer src="afra-jalali.js?v=20261105j2"></script>
-
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
-  <script defer src="afra-mobile-nav.js?v=1"></script>
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
-<script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
-<link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
-<script defer src="afra-icons.js?v=header20261119"></script>
-<link rel="stylesheet" href="afra-header.css?v=header20261119">
-<link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+  <script defer src="afra-checkout.js?v=scenario-20261125"></script>
 </head>
-<body data-afra-page="booking-voucher.html">
-  <main id="ap-root" data-module="voucher" aria-label="سند رزرو"></main>
-  <noscript>برای استفاده از جست‌وجو و پنل‌های افرا سفر لازم است JavaScript در مرورگر فعال باشد.</noscript>
-<script defer src="afra-header.js?v=header20261119"></script>
+<body data-checkout-mode="voucher">
+<header class="checkout-header">
+  <a class="brand" href="index.html"><img src="images/afra-safar-logo.png" width="40" height="40" alt="">افراسفر</a>
+  <nav aria-label="پیوندهای رزرو"><a href="my-reservations.html">سفرهای من</a><a href="support.html">پشتیبانی</a></nav>
+</header>
+<main class="checkout">
+  <div class="intro">
+    <h1 id="checkout-title">سند رزرو</h1>
+    <p id="checkout-status" class="status" role="status">برای ادامه، اطلاعات رزرو را وارد کنید.</p>
+  </div>
+  <form id="lookup" class="panel lookup">
+    <label>کد پیگیری<input name="code" dir="ltr" required maxlength="40" autocomplete="off"></label>
+    <label>شماره موبایل ثبت‌شده<input name="phone" type="tel" dir="ltr" required maxlength="24" autocomplete="tel"></label>
+    <button class="primary" type="submit">بررسی رزرو</button>
+  </form>
+  <section id="booking" hidden aria-labelledby="checkout-title">
+    <ol class="steps" aria-label="مراحل رزرو">
+      <li>تأیید درخواست</li><li>پرداخت</li><li>رزرو قطعی</li>
+    </ol>
+    <div class="checkout-grid">
+      <section class="panel stay" aria-labelledby="stay-title">
+
+        <h2 id="stay-title">جزئیات اقامتگاه</h2>
+        <dl><div><dt>ورود</dt><dd id="check-in"></dd></div><div><dt>خروج</dt><dd id="check-out"></dd></div><div><dt>تعداد مهمان</dt><dd id="guests"></dd></div><div><dt>کد پیگیری</dt><dd><bdi id="tracking"></bdi></dd></div></dl>
+      </section>
+      <section class="panel payment" aria-labelledby="payment-title">
+        <h2 id="payment-title">خلاصهٔ پرداخت</h2>
+        <dl><div id="subtotal-row" hidden><dt>هزینهٔ اقامت</dt><dd id="subtotal"></dd></div><div id="discount-row" hidden><dt>تخفیف</dt><dd id="discount"></dd></div><div class="total"><dt id="amount-label">مبلغ قابل پرداخت</dt><dd id="amount"></dd></div></dl>
+        <p id="payment-note" class="note"></p>
+        <div id="payment-actions">
+          <a id="voucher-link" class="primary" href="booking-voucher.html" hidden>مشاهده سند رزرو</a>
+          <button id="print-voucher" class="primary" type="button" hidden>چاپ سند رزرو</button>
+        </div>
+        <div class="support"><a href="support.html">پشتیبانی</a><button id="refresh" class="link-button" type="button">تازه‌سازی وضعیت</button></div>
+      </section>
+    </div>
+    <section id="paid-arrival" class="panel ap-paid-arrival" hidden>
+      <h2>اطلاعات ورود به اقامتگاه</h2>
+      <dl><div><dt>آدرس</dt><dd id="paid-address"></dd></div>
+        <div><dt>تلفن هماهنگی</dt><dd id="paid-phone"></dd></div>
+        <div><dt>راهنمای ورود</dt><dd id="paid-instructions"></dd></div></dl>
+    </section>
+  </section>
+  <noscript>برای بررسی رزرو، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+</main>
 </body>
 </html>

@@ -8,10 +8,6 @@
   <meta name="theme-color" content="#0f0f23">
   <title>پنل مالک | افرا سفر</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
     :root{--green:#123d32;--green-light:#e8f2ed;--gold:#c99b51;--text:#24332d;--muted:#718078;--border:#e4eae6;--background:#f5f7f5;--white:#fff;--danger:#b42318}
     *{box-sizing:border-box}
@@ -20,9 +16,22 @@
     button{cursor:pointer}
     button:disabled{opacity:.6;cursor:not-allowed}
     .topbar{background:var(--green);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .brand{font-size:23px;font-weight:800}
+    .brand{font-size:23px;font-weight:800;color:inherit;text-decoration:none!important}
+    #ap-owner-extra .ap-linkcard,#ap-owner-extra .ap-linkcard :is(strong,span){text-decoration:none!important}
+    .afra-listing-sections{display:grid;gap:18px}
+    .afra-listing-section{min-inline-size:0;margin:0;padding:18px;border:1px solid var(--afra-ui-stroke,var(--border));border-radius:14px}
+    .afra-listing-section legend{font-weight:800;font-size:16px;padding:0 8px}
+    .afra-listing-rates{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .afra-listing-amenities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));gap:8px}
+    .afra-listing-amenities label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--afra-ui-stroke,var(--border));border-radius:9px;cursor:pointer}
+    .afra-listing-amenities input{inline-size:18px;block-size:18px;flex:none;accent-color:#c99b51}
+    #propertyMapPanel[hidden],#clearPropertyMap[hidden]{display:none!important}
+    .afra-listing-map.ap-map{height:clamp(260px,48vh,460px);width:100%;overscroll-behavior:contain}
+    .afra-listing-pin{width:22px;height:22px;background:#ffcb30;border:3px solid #191624;border-radius:50%;box-shadow:0 0 0 2px #ffcb30}
+    @media(max-width:650px){.afra-listing-section{padding:12px}.afra-listing-amenities{grid-template-columns:repeat(2,minmax(0,1fr))}.afra-listing-amenities label{padding-inline:6px;font-size:14px}}
     .brand small{display:block;font-size:12px;font-weight:400;opacity:.8}
     .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+    [data-approved-owner][hidden],#ownerLoginPanel[hidden],#logoutButton[hidden]{display:none!important}
     .top-actions a,.top-actions button{color:#fff;border:1px solid #ffffff55;background:transparent;text-decoration:none;border-radius:10px;padding:8px 14px}
     .container{width:min(1100px,92%);margin:30px auto 60px}
     .welcome{background:linear-gradient(125deg,#123d32,#245b48);color:#fff;padding:28px;border-radius:20px;margin-bottom:22px}
@@ -59,17 +68,24 @@
     .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #123d3214}
     .field textarea{resize:vertical;min-height:120px}
     .help{color:var(--muted);font-size:12px;display:block;margin-top:5px}
-    .image-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
-    .preview-item{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f8faf8}
-    .preview-item img{display:block;width:100%;height:100px;object-fit:cover}
+    .listing-photo-fields{display:grid;gap:20px}
+    .field .listing-photo-input{display:block;min-height:50px;padding:6px 8px;cursor:pointer}
+    .listing-photo-input::file-selector-button{margin-inline-end:8px;min-height:36px;padding:3px 10px;border:1px solid var(--afra-ui-stroke,var(--border));border-radius:8px;background:var(--afra-ui-surface,var(--white));color:var(--afra-title,var(--green));font:inherit;cursor:pointer}
+    .listing-photo-input:focus-visible{outline:2px solid var(--afra-title,var(--green));outline-offset:2px}
+    .photo-error{margin:6px 0 0;color:var(--danger);font-size:13px}
+    html[data-afra-theme="dark"] .photo-error{color:#ffb6af}
+    .clear-photos{margin-top:8px;min-height:44px;font-size:13px}
+    .clear-photos[hidden]{display:none}
+    .image-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr));gap:10px}
+    .image-preview:not(:empty){margin-top:10px}
+    .image-preview--cover{grid-template-columns:minmax(0,175px)}
+    .preview-item{border:1px solid var(--afra-ui-stroke,var(--border));border-radius:10px;overflow:hidden;background:var(--afra-ui-surface,var(--white))}
+    .preview-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
     .preview-item span{display:block;padding:5px;font-size:11px;overflow-wrap:anywhere}
     .form-actions,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
     .property-list,.reservation-list{display:grid;gap:13px}
-    .property-card,.reservation-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fff}
-    .property-card{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-    .property-card h3,.reservation-card h3{margin:0 0 5px;font-size:16px}
-    .property-card p{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-    .property-state{display:inline-block;margin-top:7px;padding:3px 9px;border-radius:20px;background:#fff4dc;color:#815d16;font-size:12px}
+    .reservation-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fff}
+    .reservation-card h3{margin:0 0 5px;font-size:16px}
     .empty{padding:25px 10px;text-align:center;color:var(--muted);overflow-wrap:anywhere}
     .guidance{background:#f0f6f2;border:1px solid #dce9df;border-radius:12px;padding:16px;color:#3d5b4a;font-size:14px}
     .guidance strong{display:block;margin-bottom:5px}
@@ -85,6 +101,9 @@
     .reservation-card a{color:#176b4d}
     .reservation-card .actions button{min-width:115px}
     .section-note{font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:16px}
+    .owner-login-panel{max-width:490px;margin-inline:auto}
+    .owner-login-panel form{display:grid;gap:15px}
+    .owner-login-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0}
     @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:650px){
       .container{margin-top:18px}
@@ -98,54 +117,286 @@
       .reservation-detail.full{grid-column:auto}
     }
   </style>
-    <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
+    <link rel="stylesheet" href="admin-v2/assets/css/font-awesome.min.css">
+<link rel="stylesheet" href="admin-v2/assets/css/app.css">
+<link rel="stylesheet" href="admin-v2/assets/css/afra-admin-overrides.css">
+<link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
     <script defer src="afra-theme.js?v=video20261119"></script>
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=navy-gold-20261125">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<link rel="stylesheet" href="afra-owner-dashboard.css?v=20261125-reservation-fix">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
+<link rel="stylesheet" href="afra-owner-layout.css">
+<script defer src="afra-owner-layout.js?v=session2"></script>
+<script src="afra-property-watermark.js"></script>
 </head>
 
-<body data-afra-page="owner-dashboard.html">
-  <header class="topbar">
-    <div class="brand"><img class="afra-brand-img afra-brand-img--inline" src="images/afra-safar-logo.png?v=fix20261119" alt="" aria-hidden="true"> افرا سفر<small>پنل اختصاصی مالک اقامتگاه</small></div>
-    <div class="top-actions">
-      <a href="index.html">صفحه اصلی سایت</a>
-      <button type="button" id="logoutButton">خروج از حساب</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="welcome">
-      <h1>خوش اومدی، <span id="ownerName">همسفر عزیز</span>!</h1>
-      <p>از اینجا می‌تونی اقامتگاهت رو مدیریت کنی و درخواست‌های رزرو رو بررسی کنی.</p>
-      <div class="status" id="approvalStatus">در حال بررسی وضعیت حساب...</div>
-    </section>
-
+<body data-page="owner" data-afra-page="owner-dashboard.html">
+<button class="menu-button" type="button" aria-label="منوی پنل مالک" aria-controls="owner-sidebar" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+<div class="sidebar-overlay"></div><aside class="app-sidebar" id="owner-sidebar" aria-label="منوی مالک"><a class="brand" href="index.html"><span class="brand-mark"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""></span><span><strong>افراسفر</strong><small>سفر.آرامش.خاطره</small></span></a><nav class="sidebar-nav"><a class="nav-link active" href="owner-dashboard.html" aria-current="page"><i class="fas fa-tachometer-alt" aria-hidden="true"></i><span>داشبورد</span></a><div class="nav-group" data-approved-owner hidden><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="owner-group-0"><i class="fas fa-house-user" aria-hidden="true"></i>اقامتگاه‌ها<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-0" inert><div><a class="nav-link" href="owner-dashboard.html#owner-properties"><span>فهرست اقامتگاه‌ها</span></a><a class="nav-link" href="owner-dashboard.html#new-listing"><span>افزودن اقامتگاه</span></a><a class="nav-link" href="#owner-spec-editor"><span>امکانات اقامتگاه</span></a><a class="nav-link" href="#owner-host-calendar"><span>تقویم و نرخ‌ها</span></a></div></div></div><div class="nav-group" data-approved-owner hidden><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="owner-group-1"><i class="fas fa-calendar-check" aria-hidden="true"></i>رزروها<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-1" inert><div><a class="nav-link" href="#reservationsPanel"><span>درخواست‌های رزرو</span></a><a class="nav-link" href="#owner-messages"><span>گفت‌وگوها</span></a><a class="nav-link" href="#owner-host-reviews"><span>نظرات مسافران</span></a></div></div></div><div class="nav-group" data-approved-owner hidden><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="owner-group-2"><i class="fas fa-chart-line" aria-hidden="true"></i>امور مالی و آمار<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-2" inert><div><a class="nav-link" href="#owner-host-finance"><span>کیف پول و گزارش مالی</span></a><a class="nav-link" href="#owner-host-performance"><span>آمار عملکرد</span></a></div></div></div></nav><div class="sidebar-profile"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""><span class="profile"><strong>پنل مالک</strong><small id="approvalStatus">در حال بررسی وضعیت حساب…</small></span></div></aside>
+<div class="app-main"><header class="app-header"><a class="admin-mobile-brand" href="index.html"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""><span><strong>افراسفر</strong><small>سفر.آرامش.خاطره</small></span></a><div class="page-title"><h1>داشبورد مالک</h1><p id="ownerGreeting" tabindex="-1">مدیریت اقامتگاه‌ها و درخواست‌های رزرو</p></div><div class="header-actions"><span class="admin-email" id="ownerHeaderEmail" dir="ltr"></span><button type="button" id="logoutButton" class="btn btn-secondary btn-sm" hidden><i class="fas fa-sign-out-alt" aria-hidden="true"></i>خروج</button></div></header><main class="page-content owner-dashboard" id="owner-overview"><div id="owner-home">
     <div class="message" id="pageMessage" role="status" aria-live="polite"></div>
 
-    <section class="stats">
-      <div class="stat"><span>تعداد اقامتگاه‌های من</span><strong id="propertyCount">۰</strong></div>
-      <div class="stat"><span>وضعیت حساب مالک</span><strong id="ownerStatusNumber">...</strong></div>
-      <div class="stat"><span>وضعیت ثبت اقامتگاه</span><strong id="listingStatusNumber">...</strong></div>
-      <div class="stat"><span>رزروهای در انتظار بررسی</span><strong id="pendingReservationCount">۰</strong></div>
+    <section class="card panel owner-login-panel" id="ownerLoginPanel" aria-labelledby="ownerLoginTitle" hidden>
+      <div class="panel-heading section-head"><h2 id="ownerLoginTitle">ورود به پنل مالک</h2></div>
+      <form id="ownerLoginForm" method="post">
+        <div class="field">
+          <label for="ownerLoginEmail">ایمیل</label>
+          <input type="email" id="ownerLoginEmail" autocomplete="username" dir="ltr" required>
+        </div>
+        <div class="field">
+          <label for="ownerLoginPassword">رمز عبور</label>
+          <input type="password" id="ownerLoginPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary primary-btn" id="ownerLoginButton">ورود به حساب</button>
+      </form>
+      <div class="message" id="ownerLoginMessage" role="status" aria-live="polite"></div>
+      <div class="owner-login-links">
+        <a href="owner-register.html">ثبت‌نام مالک</a>
+        <a href="owner-register.html#verify-email">وارد کردن کد تأیید ایمیل</a>
+      </div>
     </section>
 
-    <section class="panel" id="reservationsPanel">
-      <div class="panel-heading">
+    <section class="card mb-2" data-approved-owner hidden><div class="toolbar admin-quick-actions"><a class="btn btn-primary" href="#new-listing">افزودن اقامتگاه</a><a class="btn btn-secondary" href="#owner-properties">فهرست اقامتگاه‌ها</a><a class="btn btn-secondary" href="#reservationsPanel">درخواست‌های رزرو</a><a class="btn btn-secondary" href="#owner-host-calendar">تقویم و نرخ‌ها</a></div></section>
+    <section class="grid grid-4 mb-2">
+      <article class="card lift"><div class="stat"><div><span class="stat-label">تعداد اقامتگاه‌های من</span><p class="stat-value" id="propertyCount">۰</p></div><span class="stat-icon"><i class="fas fa-house-user" aria-hidden="true"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">وضعیت حساب مالک</span><p class="stat-value" id="ownerStatusNumber">...</p></div><span class="stat-icon"><i class="fas fa-user-check" aria-hidden="true"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">نمایش عمومی اقامتگاه‌ها</span><p class="stat-value" id="listingStatusNumber">...</p></div><span class="stat-icon"><i class="fas fa-eye" aria-hidden="true"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">رزروهای در انتظار بررسی</span><p class="stat-value" id="pendingReservationCount">۰</p></div><span class="stat-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span></div></article>
+    </section>
+
+    <section class="card panel" id="ownerWallet" hidden>
+      <div class="panel-heading section-head"><h2>کیف پول مالک</h2><a class="btn btn-secondary secondary-btn" href="#owner-host-finance">گزارش پرداخت‌ها</a></div>
+      <p>سهم ثبت‌شدهٔ شما از پرداخت‌های تأییدشدهٔ اقامتگاه‌ها پس از کسر کارمزد ۱۰٪ افراسفر</p>
+      <strong id="ownerWalletAmount" role="status">در حال دریافت…</strong>
+    </section>
+
+    <section id="owner-properties" class="panel owner-properties" aria-labelledby="owner-properties-title">
+      <div class="panel-heading section-head">
+        <h2 id="owner-properties-title">اقامتگاه‌های من</h2>
+        <div class="owner-list-toolbar">
+          <button type="button" class="btn btn-primary primary-btn" id="addPropertyButton" disabled>+ ثبت اقامتگاه جدید</button>
+          <button type="button" class="btn btn-secondary secondary-btn" id="refreshOwnerProperties" disabled>به‌روزرسانی</button>
+        </div>
+      </div>
+      <p class="form-intro">اقامتگاه‌های تازه پس از تأیید مدیر در سایت نمایش داده می‌شوند.</p>
+      <div class="message" id="propertyListMessage" role="status" aria-live="polite"></div>
+      <div class="owner-list-filters form-grid" id="ownerListFilters" data-approved-owner hidden>
+        <div class="field"><label for="ownerListingSearch">جست‌وجو</label><input type="search" id="ownerListingSearch" placeholder="نام، موقعیت یا دسته‌بندی"></div>
+        <div class="field"><label for="ownerListingCategory">دسته‌بندی</label><select id="ownerListingCategory">
+          <option value="">همهٔ دسته‌ها</option><option value="villa">ویلا</option>
+          <option value="forest">کلبه و اقامتگاه جنگلی</option><option value="pool">اقامتگاه استخردار</option>
+          <option value="luxury">اقامتگاه لوکس</option>
+        </select></div>
+        <div class="field"><label for="ownerListingVisibility">نمایش در سایت</label><select id="ownerListingVisibility">
+          <option value="">همه</option><option value="true">فعال</option><option value="false">منتشرنشده</option>
+        </select></div>
+      </div>
+      <p class="owner-list-count" id="ownerListingCount" role="status"></p>
+      <div class="property-list" id="propertiesList">
+        <div class="empty">در حال دریافت اطلاعات...</div>
+      </div>
+    </section>
+
+    <dialog class="owner-dialog" id="editPropertyDialog" aria-labelledby="editPropertyTitle">
+      <form id="editPropertyForm">
+        <h2 id="editPropertyTitle">ویرایش اقامتگاه</h2>
+        <p class="owner-dialog-note" id="editPropertyName"></p>
+        <fieldset class="owner-edit-fields" id="editPropertyFields">
+          <div class="form-grid">
+            <div class="field"><label for="editListingName">نام اقامتگاه</label><input id="editListingName" name="title" maxlength="150" required autofocus></div>
+            <div class="field"><label for="editListingCategory">دسته‌بندی</label><select id="editListingCategory" name="category" required>
+              <option value="villa">ویلا</option><option value="forest">کلبه و اقامتگاه جنگلی</option>
+              <option value="pool">اقامتگاه استخردار</option><option value="luxury">اقامتگاه لوکس</option>
+            </select></div>
+            <div class="field"><label for="editListingLocation">موقعیت نمایشی</label><input id="editListingLocation" name="location" maxlength="300" required></div>
+            <div class="field"><label for="editListingCapacity">ظرفیت (نفر)</label><input id="editListingCapacity" name="capacity" type="number" min="1" max="2147483647" step="1" required></div>
+            <div class="field"><label for="editListingPrice">قیمت اول هفته (تومان)</label><input id="editListingPrice" name="price" type="number" min="1" max="1000000000000" step="1" required></div>
+            <div class="field"><label for="editListingWeekendPrice">قیمت آخر هفته (تومان)</label><input id="editListingWeekendPrice" name="weekend_price" type="number" min="0" max="99999999999999" step="1"></div>
+            <div class="field"><label for="editListingHolidayPrice">قیمت تعطیلات خاص (تومان)</label><input id="editListingHolidayPrice" name="holiday_price" type="number" min="0" max="99999999999999" step="1"></div>
+            <div class="field full"><label for="editListingDescription">توضیحات</label><textarea id="editListingDescription" name="description" maxlength="5000" rows="4"></textarea></div>
+          </div>
+          <div class="owner-edit-sections" id="editPropertyDetails"></div>
+        </fieldset>
+        <div class="message" id="editPropertyMessage" role="status" aria-live="polite"></div>
+        <div class="owner-dialog-actions">
+          <button class="btn btn-primary primary-btn" id="savePropertyEdit" type="submit">ذخیرهٔ تغییرات</button>
+          <button class="btn btn-secondary secondary-btn" id="cancelPropertyEdit" type="button">انصراف</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="owner-dialog owner-dialog--compact" id="hidePropertyDialog" aria-labelledby="hidePropertyTitle" aria-describedby="hidePropertyNote">
+      <form id="hidePropertyForm">
+        <h2 id="hidePropertyTitle">غیرفعال‌کردن اقامتگاه</h2>
+        <p class="owner-dialog-note" id="hidePropertyNote"></p>
+        <div class="message" id="hidePropertyMessage" role="status" aria-live="polite"></div>
+        <div class="owner-dialog-actions">
+          <button class="danger-btn owner-hide-action" id="confirmPropertyHide" type="submit">غیرفعال‌کردن</button>
+          <button class="btn btn-secondary secondary-btn" id="cancelPropertyHide" type="button" autofocus>انصراف</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section class="card panel form-panel" id="propertyFormPanel">
+      <div class="panel-heading section-head">
+        <h2>ثبت اقامتگاه جدید</h2>
+        <button type="button" class="btn btn-secondary secondary-btn" id="closeFormButton">بستن فرم</button>
+      </div>
+      <p class="form-intro">اطلاعات رو دقیق وارد کن. موارد ستاره‌دار الزامی هستند.</p>
+      <div class="message" id="formMessage" role="status" aria-live="polite"></div>
+
+      <form id="propertyForm" method="post">
+        <div id="propertyFormFields" class="afra-listing-sections">
+          <fieldset class="afra-listing-section">
+            <legend>مشخصات اقامتگاه</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="propertyTitle">نام اقامتگاه <span class="required">*</span></label>
+                <input id="propertyTitle" maxlength="150" placeholder="مثلاً کلبهٔ چوبی جنگلی" required>
+              </div>
+              <div class="field">
+                <label for="propertyCategory">نوع اقامتگاه <span class="required">*</span></label>
+                <select id="propertyCategory" required>
+                  <option value="">انتخاب نوع اقامتگاه</option>
+                  <option value="villa">ویلا</option>
+                  <option value="forest">کلبه و اقامتگاه جنگلی</option>
+                  <option value="pool">اقامتگاه استخردار</option>
+                  <option value="luxury">اقامتگاه لوکس</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="propertyCapacity">ظرفیت کل (نفر) <span class="required">*</span></label>
+                <input id="propertyCapacity" type="number" min="1" max="100" step="1" required>
+              </div>
+              <div class="field">
+                <label for="propertyBedrooms">تعداد اتاق خواب</label>
+                <input id="propertyBedrooms" type="number" min="0" max="100" step="1">
+              </div>
+              <div class="field full">
+                <label for="propertyDescription">توضیحات اقامتگاه <span class="required">*</span></label>
+                <textarea id="propertyDescription" maxlength="5000" placeholder="شرایط اقامت، فضای داخلی و دسترسی‌ها را توضیح بده." required></textarea>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="afra-listing-section">
+            <legend>قیمت هر شب به تومان</legend>
+            <div class="form-grid afra-listing-rates">
+              <div class="field">
+                <label for="propertyPrice">قیمت اول هفته <span class="required">*</span></label>
+                <input id="propertyPrice" inputmode="numeric" maxlength="23" placeholder="مثلاً ۲٬۵۰۰٬۰۰۰" required>
+              </div>
+              <div class="field">
+                <label for="propertyWeekendPrice">قیمت آخر هفته <span class="required">*</span></label>
+                <input id="propertyWeekendPrice" inputmode="numeric" maxlength="23" placeholder="مثلاً ۳٬۰۰۰٬۰۰۰" required>
+              </div>
+              <div class="field">
+                <label for="propertyHolidayPrice">قیمت تعطیلات خاص <span class="required">*</span></label>
+                <input id="propertyHolidayPrice" inputmode="numeric" maxlength="23" placeholder="مثلاً ۳٬۵۰۰٬۰۰۰" required>
+              </div>
+            </div>
+            <p class="help">نرخ تعطیلات خاص در تاریخ‌هایی اعمال می‌شود که مدیر در تقویم تعطیلات ثبت کرده است.</p>
+          </fieldset>
+          <fieldset class="afra-listing-section">
+            <legend>امکانات اقامتگاه</legend>
+            <div class="afra-listing-amenities" id="propertyAmenities">
+              <label><input type="checkbox" value="parking"> پارکینگ</label>
+              <label><input type="checkbox" value="internet"> اینترنت</label>
+              <label><input type="checkbox" value="cooling"> سرمایش</label>
+              <label><input type="checkbox" value="heating"> گرمایش</label>
+              <label><input type="checkbox" value="pool"> استخر</label>
+              <label><input type="checkbox" value="heated_pool"> استخر آب گرم</label>
+              <label><input type="checkbox" value="outdoor_pool"> استخر روباز</label>
+              <label><input type="checkbox" value="jacuzzi"> جکوزی</label>
+              <label><input type="checkbox" value="pets_allowed"> ورود حیوان خانگی</label>
+              <label><input type="checkbox" value="forest"> محیط جنگلی</label>
+              <label><input type="checkbox" value="coastal"> محیط ساحلی</label>
+              <label><input type="checkbox" value="mountain"> محیط کوهستانی</label>
+              <label><input type="checkbox" value="wooden_cottage"> سازهٔ چوبی</label>
+              <label><input type="checkbox" value="kitchen"> آشپزخانه</label>
+              <label><input type="checkbox" value="barbecue"> باربیکیو</label>
+              <label><input type="checkbox" value="television"> تلویزیون</label>
+            </div>
+          </fieldset>
+          <fieldset class="afra-listing-section">
+            <legend>موقعیت اقامتگاه</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="propertyCity">شهر <span class="required">*</span></label>
+                <input id="propertyCity" maxlength="85" placeholder="مثلاً رامسر" required>
+              </div>
+              <div class="field">
+                <label for="propertyProvince">استان</label>
+                <input id="propertyProvince" maxlength="85" placeholder="مثلاً مازندران">
+              </div>
+              <div class="field full">
+                <label for="propertyLocation">محله، روستا یا نشانی تقریبی</label>
+                <input id="propertyLocation" maxlength="110" placeholder="مثلاً اربکله">
+              </div>
+            </div>
+            <p class="help">نشانی عمومی است. پلاک یا آدرس دقیق را وارد نکن. با نام شهر شناخته‌شده، نشانگر در مرکز شهر قرار می‌گیرد. برای نمایش موقعیت حدودی یا ثبت شهرهای دیگر، نقطه‌ای روی نقشه انتخاب کن.</p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary secondary-btn" id="openPropertyMap" aria-controls="propertyMapPanel" aria-expanded="false">انتخاب موقعیت روی نقشه</button>
+              <button type="button" class="btn btn-secondary secondary-btn" id="clearPropertyMap" hidden>پاک کردن موقعیت انتخابی</button>
+            </div>
+            <p id="propertyLocationStatus" class="help" role="status"></p>
+            <div id="propertyMapPanel" hidden>
+              <p class="help">برای انتخاب، روی نقشه بزن. برای جابه‌جایی روی موبایل از دو انگشت استفاده کن. با صفحه‌کلید هم می‌توانی نقشه را جابه‌جا کنی و «انتخاب مرکز نقشه» را بزنی.</p>
+              <div id="propertyMapCanvas" class="afra-listing-map ap-map"></div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary secondary-btn" id="choosePropertyMapCenter" disabled>انتخاب مرکز نقشه</button>
+                <button type="button" class="btn btn-secondary secondary-btn" id="closePropertyMap">بستن نقشه</button>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="afra-listing-section">
+            <legend>عکس‌های اقامتگاه</legend>
+            <div class="listing-photo-fields">
+              <div class="field">
+                <label for="propertyCoverImage">عکس اصلی از دستگاه <span class="required" aria-hidden="true">*</span></label>
+                <input class="listing-photo-input" id="propertyCoverImage" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif" aria-describedby="propertyCoverHelp propertyCoverError" required>
+                <span class="help" id="propertyCoverHelp">یک عکس JPG، PNG، WebP یا AVIF، حداکثر ۸ مگابایت.</span>
+                <p class="photo-error" id="propertyCoverError" aria-live="polite"></p>
+                <button type="button" class="btn btn-secondary secondary-btn clear-photos" id="clearPropertyCover" hidden>پاک کردن انتخاب عکس اصلی</button>
+                <div class="image-preview image-preview--cover" id="propertyCoverPreview"></div>
+              </div>
+              <div class="field">
+                <label for="propertyGalleryImages">عکس‌های گالری (اختیاری)</label>
+                <input class="listing-photo-input" id="propertyGalleryImages" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif" aria-describedby="propertyGalleryHelp propertyGalleryError" multiple>
+                <span class="help" id="propertyGalleryHelp">حداکثر ۱۰ عکس JPG، PNG، WebP یا AVIF، هر عکس حداکثر ۸ مگابایت.</span>
+                <p class="photo-error" id="propertyGalleryError" aria-live="polite"></p>
+                <button type="button" class="btn btn-secondary secondary-btn clear-photos" id="clearPropertyGallery" hidden>پاک کردن انتخاب عکس‌های گالری</button>
+                <div class="image-preview" id="propertyGalleryPreview"></div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary primary-btn" id="submitPropertyButton">ثبت و ارسال برای بررسی</button>
+          <button type="button" class="btn btn-secondary secondary-btn" id="cancelFormButton">انصراف</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card panel" id="reservationsPanel">
+      <div class="panel-heading section-head">
         <h2>درخواست‌های رزرو اقامتگاه‌های من</h2>
-        <button type="button" class="secondary-btn" id="refreshReservationsButton">بروزرسانی رزروها</button>
+        <button type="button" class="btn btn-secondary secondary-btn" id="refreshReservationsButton" disabled>بروزرسانی رزروها</button>
       </div>
       <p class="section-note">درخواست‌ها را بررسی کن و در صورت هماهنگی، رزرو را تأیید یا رد کن.</p>
       <div class="message" id="reservationsMessage" role="status" aria-live="polite"></div>
@@ -154,93 +405,25 @@
       </div>
     </section>
 
-    <section class="panel">
-      <div class="panel-heading">
-        <h2>اقامتگاه‌های من</h2>
-        <button type="button" class="primary-btn" id="addPropertyButton" disabled>+ ثبت اقامتگاه جدید</button>
-      </div>
-      <p class="form-intro">اقامتگاه‌های ثبت‌شده در این بخش نمایش داده می‌شوند. اقامتگاه جدید پس از ثبت، برای بررسی مدیر ارسال می‌شود.</p>
-      <div class="property-list" id="propertiesList">
-        <div class="empty">در حال دریافت اطلاعات...</div>
-      </div>
-    </section>
+    
 
-    <section class="panel form-panel" id="propertyFormPanel">
-      <div class="panel-heading">
-        <h2>ثبت اقامتگاه جدید</h2>
-        <button type="button" class="secondary-btn" id="closeFormButton">بستن فرم</button>
-      </div>
-      <p class="form-intro">اطلاعات رو دقیق وارد کن. موارد ستاره‌دار الزامی هستند.</p>
-      <div class="message" id="formMessage" role="status" aria-live="polite"></div>
-
-      <form id="propertyForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="propertyTitle">نام اقامتگاه <span class="required">*</span></label>
-            <input id="propertyTitle" name="title" type="text" maxlength="150" placeholder="مثلاً ویلای استخردار اربکله" required>
-          </div>
-
-          <div class="field">
-            <label for="propertyLocation">لوکیشن اقامتگاه <span class="required">*</span></label>
-            <input id="propertyLocation" name="location" type="text" maxlength="200" placeholder="مثلاً اربکله، رامسر" required>
-          </div>
-
-          <div class="field">
-            <label for="propertyCategory">نوع اقامتگاه <span class="required">*</span></label>
-            <select id="propertyCategory" name="category" required>
-              <option value="">انتخاب نوع اقامتگاه</option>
-              <option value="villa">ویلا</option>
-              <option value="forest">کلبه و اقامتگاه جنگلی</option>
-              <option value="pool">اقامتگاه استخردار</option>
-              <option value="luxury">اقامتگاه لوکس</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="propertyCapacity">ظرفیت کل (نفر) <span class="required">*</span></label>
-            <input id="propertyCapacity" name="capacity" type="number" min="1" max="100" step="1" placeholder="مثلاً ۶" required>
-          </div>
-
-          <div class="field">
-            <label for="propertyPrice">قیمت هر شب به تومان <span class="required">*</span></label>
-            <input id="propertyPrice" name="price" type="number" min="1" step="1000" placeholder="مثلاً 5000000" required>
-            <span class="help">قیمت را به تومان وارد کن؛ بدون جداکننده و علامت.</span>
-          </div>
-
-          <div class="field full">
-            <label for="propertyDescription">توضیحات اقامتگاه <span class="required">*</span></label>
-            <textarea id="propertyDescription" name="description" maxlength="5000" placeholder="تعداد اتاق‌ها، امکانات، شرایط اقامت و توضیحات لازم..." required></textarea>
-          </div>
-
-          <div class="field full">
-            <label for="propertyImages">عکس‌های اقامتگاه <span class="required">*</span></label>
-            <input id="propertyImages" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
-            <span class="help">حداکثر ۸ عکس؛ فرمت JPG، PNG و WebP؛ حجم هر عکس حداکثر ۵ مگابایت. اولین عکس تصویر اصلی است.</span>
-            <div class="image-preview" id="imagePreview"></div>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="primary-btn" id="submitPropertyButton">ثبت و ارسال برای بررسی</button>
-          <button type="button" class="secondary-btn" id="cancelFormButton">انصراف</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel">
-      <div class="panel-heading"><h2>راهنمای ثبت اقامتگاه</h2></div>
+    <section class="card panel">
+      <div class="panel-heading section-head"><h2>راهنمای ثبت اقامتگاه</h2></div>
       <div class="guidance">
         <strong>قبل از ثبت، این نکات رو بخون:</strong>
         نام، قیمت، ظرفیت و موقعیت اقامتگاه رو درست وارد کن و از عکس‌های واقعی و باکیفیت استفاده کن. بعد از ثبت، اطلاعات برای بررسی مدیر ارسال می‌شه. تا زمانی که مدیر اقامتگاه رو تأیید نکنه، نباید در فهرست عمومی سایت نمایش داده بشه.
       </div>
     </section>
+</div><section id="owner-module" hidden></section>
   </main>
 
-  <footer class="footer">افرا سفر | سفر، آرامش، خاطره <img class="afra-brand-img afra-brand-img--tiny" src="images/afra-safar-logo.png?v=fix20261119" alt="" aria-hidden="true"></footer>
+  </div><footer class="footer">افرا سفر | سفر، آرامش، خاطره <img class="afra-brand-img afra-brand-img--tiny" src="images/afra-safar-logo.png?v=fix20261119" alt="" aria-hidden="true"></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase.js"></script>
+<script src="supabase.js"></script>
 <script src="afra-owner-auth.js"></script>
+  <script src="afra-owner-listing.js"></script>
+  <script src="afra-owner-editor.js?v=20261125-owner-edit"></script>
 
   <script>
     (() => {
@@ -256,19 +439,27 @@
       const propertyFormPanel = $("propertyFormPanel");
       const propertyForm = $("propertyForm");
       const submitPropertyButton = $("submitPropertyButton");
-      const imageInput = $("propertyImages");
-      const imagePreview = $("imagePreview");
       const logoutButton = $("logoutButton");
+      const listingForm = window.AfraOwnerListing.create();
+      const propertyFormFields = $("propertyFormFields");
       const refreshReservationsButton = $("refreshReservationsButton");
+      const loginForm = $("ownerLoginForm");
+      const loginButton = $("ownerLoginButton");
+      const loginMessage = $("ownerLoginMessage");
+      const loginPanel = $("ownerLoginPanel");
 
-      const LOGIN_PAGE = "owner-login.html";
       const STORAGE_BUCKET = "property-images";
+      const MAX_GALLERY_IMAGES = 10;
+      const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+      const IMAGE_EXTENSIONS = new Map([
+        ["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"], ["image/avif", "avif"]
+      ]);
 
       let currentUser = null;
       let ownerProfile = null;
-      let selectedFiles = [];
       let ownedProperties = [];
       let isSubmittingProperty = false;
+      let pendingListing = null;
       let isLoadingReservations = false;
 
       const statusLabels = {
@@ -352,84 +543,97 @@
         }
 
         hideMessage(pageMessage);
-        hideMessage(formMessage);
+        if (!pendingListing) hideMessage(formMessage);
         propertyFormPanel.classList.add("open");
         propertyFormPanel.scrollIntoView({
-          behavior: "smooth",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           block: "start"
         });
       }
 
       function closePropertyForm() {
         if (isSubmittingProperty) return;
+        listingForm.closeMap();
         propertyFormPanel.classList.remove("open");
       }
 
-      function resetImagePreview() {
-        imagePreview.replaceChildren();
-      }
-
-      function renderImagePreview(files) {
-        resetImagePreview();
-
-        files.forEach((file, index) => {
-          const item = document.createElement("div");
-          item.className = "preview-item";
-
-          const image = document.createElement("img");
-          const objectUrl = URL.createObjectURL(file);
-
-          image.src = objectUrl;
-          image.alt = "پیش‌نمایش عکس " + (index + 1);
-
-          image.onload = () => URL.revokeObjectURL(objectUrl);
-          image.onerror = () => URL.revokeObjectURL(objectUrl);
-
-          const caption = document.createElement("span");
-          caption.textContent =
-            (index === 0 ? "عکس اصلی: " : "عکس " + (index + 1) + ": ") +
-            file.name;
-
-          item.append(image, caption);
-          imagePreview.appendChild(item);
-        });
-      }
-
-      function validateFiles(files) {
-        if (!files.length) {
-          throw new Error("لطفاً حداقل یک عکس برای اقامتگاه انتخاب کن.");
-        }
-
-        if (files.length > 8) {
-          throw new Error("حداکثر می‌تونی ۸ عکس انتخاب کنی.");
-        }
-
-        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-        const maxBytes = 5 * 1024 * 1024;
-
+      function validateImages(files) {
         for (const file of files) {
-          if (!allowedTypes.includes(file.type)) {
-            throw new Error(
-              "فرمت عکس «" + file.name +
-              "» مجاز نیست. JPG، PNG یا WebP انتخاب کن."
-            );
+          if (!IMAGE_EXTENSIONS.has(file.type)) {
+            throw new Error("فرمت عکس «" + file.name + "» مجاز نیست. JPG، PNG، WebP یا AVIF انتخاب کن.");
           }
-
-          if (file.size > maxBytes) {
-            throw new Error(
-              "حجم عکس «" + file.name +
-              "» بیشتر از ۵ مگابایت است."
-            );
+          if (file.size === 0 || file.size > MAX_IMAGE_BYTES) {
+            throw new Error("حجم عکس «" + file.name + "» باید بیشتر از صفر و حداکثر ۸ مگابایت باشد.");
           }
         }
       }
 
-      function safeFileName(fileName) {
-        const lastDot = fileName.lastIndexOf(".");
-        const extension = lastDot >= 0
-          ? fileName.slice(lastDot).toLowerCase()
-          : ".jpg";
+      function createPhotoPicker(input, preview, errorMessage, clearButton, limit) {
+        let previewUrls = [];
 
+        function read() {
+          const files = Array.from(input.files);
+          if (files.length > limit) {
+            throw new Error(limit === 1 ? "فقط یک عکس اصلی انتخاب کن." : "حداکثر ۱۰ عکس برای گالری انتخاب کن.");
+          }
+          validateImages(files);
+          return files;
+        }
+
+        function update() {
+          previewUrls.forEach(url => URL.revokeObjectURL(url));
+          previewUrls = [];
+          preview.replaceChildren();
+          input.setCustomValidity("");
+          input.removeAttribute("aria-invalid");
+          errorMessage.textContent = "";
+          clearButton.hidden = input.files.length === 0;
+
+          try {
+            for (const file of read()) {
+              const url = URL.createObjectURL(file);
+              previewUrls.push(url);
+              const item = document.createElement("div");
+              item.className = "preview-item";
+              const image = document.createElement("img");
+              image.src = url;
+              image.alt = "";
+              image.decoding = "async";
+              const caption = document.createElement("span");
+              caption.dir = "auto";
+              caption.textContent = file.name;
+              item.append(image, caption);
+              preview.appendChild(item);
+            }
+          } catch (error) {
+            input.setCustomValidity(error.message);
+            input.setAttribute("aria-invalid", "true");
+            errorMessage.textContent = error.message;
+          }
+        }
+
+        input.addEventListener("change", () => {
+          hideMessage(formMessage);
+          update();
+        });
+        clearButton.addEventListener("click", () => {
+          input.value = "";
+          update();
+          input.focus();
+        });
+        return {read, update};
+      }
+
+      const coverPicker = createPhotoPicker(
+        $("propertyCoverImage"), $("propertyCoverPreview"), $("propertyCoverError"), $("clearPropertyCover"), 1
+      );
+      const galleryPicker = createPhotoPicker(
+        $("propertyGalleryImages"), $("propertyGalleryPreview"), $("propertyGalleryError"), $("clearPropertyGallery"), MAX_GALLERY_IMAGES
+      );
+
+      function safeFileName(file) {
+        const fileName = file.name;
+        const lastDot = fileName.lastIndexOf(".");
         const base = (lastDot >= 0
           ? fileName.slice(0, lastDot)
           : fileName)
@@ -438,20 +642,22 @@
           .replace(/-+/g, "-")
           .slice(0, 50);
 
-        return (base || "property-image") + extension;
+        return (base || "property-image") + "." + IMAGE_EXTENSIONS.get(file.type);
       }
 
-      async function uploadPropertyImages(files) {
+      async function uploadPropertyImages(files, propertyId) {
         const uploaded = [];
 
         try {
           for (let index = 0; index < files.length; index++) {
-            const file = files[index];
+            const file = await afraWatermarkPropertyPhoto(files[index]);
             const path =
-              currentUser.id + "/" +
-              crypto.randomUUID() + "-" +
-              index + "-" +
-              safeFileName(file.name);
+              currentUser.id + "/" + propertyId + "/" +
+              index + "-" + safeFileName(file);
+
+            const { data } = afraSupabase.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+            if (!data?.publicUrl) throw new Error("آدرس عمومی عکس ساخته نشد.");
+            uploaded.push({url: data.publicUrl, path});
 
             const { error: uploadError } = await afraSupabase
               .storage
@@ -469,144 +675,334 @@
                 ". نام باکت و مجوزهای Storage را بررسی کن."
               );
             }
-
-            const { data } = afraSupabase
-              .storage
-              .from(STORAGE_BUCKET)
-              .getPublicUrl(path);
-
-            if (!data || !data.publicUrl) {
-              throw new Error(
-                "آدرس عمومی عکس ساخته نشد. تنظیمات باکت " +
-                STORAGE_BUCKET + " را بررسی کن."
-              );
-            }
-
-            uploaded.push({
-              url: data.publicUrl,
-              path,
-              sortOrder: index
-            });
           }
 
           return uploaded;
         } catch (error) {
-          // در صورت خطا، عکس‌هایی که قبلاً بارگذاری شده‌اند پاک می‌شوند.
-          if (uploaded.length) {
-            const paths = uploaded.map(image => image.path);
-
-            const { error: cleanupError } = await afraSupabase
-              .storage
-              .from(STORAGE_BUCKET)
-              .remove(paths);
-
-            if (cleanupError) {
-              console.warn("Storage cleanup error:", cleanupError);
-            }
-          }
-
+          await removeUploadedImages(uploaded);
           throw error;
         }
       }
 
       async function removeUploadedImages(images) {
-        if (!images || !images.length) return;
-
-        const paths = images.map(image => image.path);
-
-        const { error } = await afraSupabase
-          .storage
-          .from(STORAGE_BUCKET)
-          .remove(paths);
-
-        if (error) {
-          console.warn("پاک‌سازی عکس‌های بارگذاری‌شده ناموفق بود:", error);
+        if (!images.length) return;
+        try {
+          const {error} = await afraSupabase.storage.from(STORAGE_BUCKET).remove(images.map(image => image.path));
+          if (error) throw error;
+        } catch (error) {
+          console.warn("Storage cleanup error:", error);
         }
       }
 
-      async function loadMyProperties() {
-        const list = $("propertiesList");
-        setEmpty(list, "در حال دریافت اقامتگاه‌ها...");
+      const PROPERTY_FIELDS = "id,title,location,category,capacity,price,weekend_price,holiday_price,description,image_url,is_active,created_at,updated_at";
+      const CATEGORY_LABELS = {
+        villa: "ویلا",
+        forest: "کلبه و اقامتگاه جنگلی",
+        pool: "اقامتگاه استخردار",
+        luxury: "اقامتگاه لوکس"
+      };
+      const EDITABLE_FIELDS = ["title", "location", "category", "capacity", "price", "weekend_price", "holiday_price", "description"];
+      const NUMERIC_FIELDS = new Set(["capacity", "price", "weekend_price", "holiday_price"]);
+      const PLACEHOLDER_IMAGE = "images/afra-placeholder.svg";
+      const propertiesList = $("propertiesList");
+      const propertyListMessage = $("propertyListMessage");
+      const editDialog = $("editPropertyDialog");
+      const editForm = $("editPropertyForm");
+      const hideDialog = $("hidePropertyDialog");
+      let propertyAction = null;
+      let isSavingPropertyAction = false;
 
-        const { data, error } = await afraSupabase
-          .from("properties")
-          .select("id,title,price,is_active,created_at")
-          .eq("owner_id", currentUser.id)
-          .order("created_at", { ascending: false });
+      function safeImageUrl(value) {
+        if (typeof value !== "string" || !value.trim()) return "";
+        try {
+          const url = new URL(value, document.baseURI);
+          if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return "";
+          return url.href;
+        } catch {
+          return "";
+        }
+      }
+
+      const propertyColumns = ["اقامتگاه", "موقعیت", "دسته", "ظرفیت", "قیمت هر شب", "وضعیت", "عملیات"];
+
+      function propertyRow(property) {
+        const row = document.createElement("tr");
+        row.setAttribute("role", "row");
+        row.dataset.propertyId = property.id;
+        const active = property.is_active === true;
+        const title = property.title || "اقامتگاه بدون نام";
+        const image = safeImageUrl(property.image_url) || safeImageUrl(property.galleryCover) || PLACEHOLDER_IMAGE;
+        const publicHref = "property.html?id=" + encodeURIComponent(property.id);
+        const entity = '<div class="owner-stay-entity"><img width="66" height="52" loading="lazy" decoding="async" alt="">' +
+          '<strong>' + escapeHtml(title) + '</strong></div>';
+        const state = '<span class="owner-publication-state" data-active="' + active + '">' +
+          (active ? "فعال" : "منتشرنشده") + '</span>';
+        const actions = `<div class="owner-stay-actions" role="group" aria-label="عملیات ${escapeHtml(title)}">
+          <button type="button" class="btn btn-secondary btn-sm owner-stay-action" data-property-action="edit">ویرایش</button>
+          ${active ? `<a class="btn btn-secondary btn-sm owner-stay-action" href="${publicHref}">مشاهده در سایت</a>
+          <button type="button" class="btn btn-secondary btn-sm owner-stay-action owner-hide-action" data-property-action="hide">غیرفعال‌کردن</button>` : ""}
+        </div>`;
+        const values = [entity, escapeHtml(property.location || "—"), escapeHtml(CATEGORY_LABELS[property.category] || property.category || "—"),
+          property.capacity > 0 ? formatNumber(property.capacity) : "—",
+          property.price == null ? "—" : formatNumber(property.price) + " تومان", state, actions];
+        row.innerHTML = values.map((value, index) => `<td role="cell"><span class="owner-cell-label" aria-hidden="true">${propertyColumns[index]}</span><div>${value}</div></td>`).join("");
+        const photo = row.querySelector("img");
+        photo.addEventListener("error", () => {
+          if (image !== PLACEHOLDER_IMAGE) photo.src = PLACEHOLDER_IMAGE;
+        }, {once: true});
+        photo.src = image;
+        return row;
+      }
+
+      function searchText(value) {
+        return String(value ?? "").trim().toLocaleLowerCase("fa").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ");
+      }
+
+      function renderMyProperties() {
+        $("propertyCount").textContent = formatNumber(ownedProperties.length);
+        $("listingStatusNumber").textContent = formatNumber(
+          ownedProperties.filter(property => property.is_active === true).length
+        ) + " فعال";
+        const search = searchText($("ownerListingSearch").value);
+        const category = $("ownerListingCategory").value;
+        const visibility = $("ownerListingVisibility").value;
+        const visible = ownedProperties.filter(property =>
+          (!category || property.category === category) &&
+          (!visibility || String(property.is_active === true) === visibility) &&
+          (!search || searchText([property.title, property.location, CATEGORY_LABELS[property.category]].join(" ")).includes(search))
+        );
+        $("ownerListingCount").textContent = ownedProperties.length
+          ? formatNumber(visible.length) + " اقامتگاه از " + formatNumber(ownedProperties.length) + " مورد" : "";
+        if (!visible.length) {
+          setEmpty(propertiesList, ownedProperties.length ? "اقامتگاهی با این فیلترها پیدا نشد." : "هنوز اقامتگاهی ثبت نکردی.");
+          return;
+        }
+        const table = document.createElement("table");
+        table.className = "owner-property-table";
+        table.setAttribute("role", "table");
+        table.setAttribute("aria-labelledby", "owner-properties-title");
+        table.innerHTML = '<thead role="rowgroup"><tr role="row">' +
+          propertyColumns.map(label => '<th scope="col" role="columnheader">' + label + '</th>').join("") +
+          '</tr></thead><tbody role="rowgroup"></tbody>';
+        table.tBodies[0].append(...visible.map(propertyRow));
+        propertiesList.replaceChildren(table);
+      }
+
+      $("ownerListingSearch").addEventListener("input", renderMyProperties);
+      for (const id of ["ownerListingCategory", "ownerListingVisibility"]) {
+        $(id).addEventListener("change", renderMyProperties);
+      }
+      $("refreshOwnerProperties").addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        hideMessage(propertyListMessage);
+        try { await loadMyProperties(); }
+        finally { button.disabled = !isOwnerApproved(); }
+      });
+
+      async function loadMyProperties() {
+        if (!ownedProperties.length) setEmpty(propertiesList, "در حال دریافت اقامتگاه‌ها…");
+        const {data, error} = await afraSupabase.from("properties")
+          .select(PROPERTY_FIELDS).eq("owner_id", currentUser.id)
+          .order("created_at", {ascending: false});
 
         if (error) {
-          setEmpty(
-            list,
-            "دریافت اقامتگاه‌ها ناموفق بود: " + error.message
-          );
-
-          $("propertyCount").textContent = "—";
-          $("listingStatusNumber").textContent = "خطا";
-
-          showMessage(
-            pageMessage,
-            "اطلاعات اقامتگاه‌ها دریافت نشد. " + error.message,
-            "error"
-          );
-
+          if (!ownedProperties.length) {
+            setEmpty(propertiesList, "اقامتگاه‌ها دریافت نشدند.");
+            $("propertyCount").textContent = "—";
+            $("listingStatusNumber").textContent = "—";
+          }
+          showMessage(propertyListMessage, "دریافت فهرست اقامتگاه‌ها ناموفق بود. صفحه را دوباره بارگذاری کن.", "error");
           await loadMyReservations();
           return;
         }
 
         ownedProperties = data || [];
-        list.replaceChildren();
+        const withoutCover = ownedProperties.filter(property => !safeImageUrl(property.image_url));
+        if (withoutCover.length) {
+          try {
+            const {data: gallery} = await afraSupabase.from("property_images")
+              .select("property_id,image_url").in("property_id", withoutCover.map(property => property.id))
+              .order("sort_order", {ascending: true}).order("created_at", {ascending: true});
+            const firstImages = new Map();
+            for (const photo of gallery || []) {
+              if (!firstImages.has(photo.property_id) && safeImageUrl(photo.image_url)) {
+                firstImages.set(photo.property_id, photo.image_url);
+              }
+            }
+            withoutCover.forEach(property => { property.galleryCover = firstImages.get(property.id); });
+          } catch (error) {
+            console.warn("Could not load fallback listing images:", error);
+          }
+        }
+        renderMyProperties();
+        await loadMyReservations();
+      }
 
-        $("propertyCount").textContent =
-          formatNumber(ownedProperties.length);
+      async function openPropertyAction(button) {
+        if (!isOwnerApproved() || isSavingPropertyAction || editDialog.open || hideDialog.open) return;
+        const id = button.closest("[data-property-id]").dataset.propertyId;
+        const property = ownedProperties.find(item => item.id === id);
+        const action = button.dataset.propertyAction;
+        if (!property || (action === "hide" && property.is_active !== true)) return;
+        propertyAction = {property, button, action};
+        hideMessage(propertyListMessage);
 
-        if (!ownedProperties.length) {
-          setEmpty(
-            list,
-            "هنوز اقامتگاهی ثبت نکردی. از دکمه «ثبت اقامتگاه جدید» استفاده کن."
-          );
-
-          $("listingStatusNumber").textContent = "۰";
-          await loadMyReservations();
+        if (action === "edit") {
+          editForm.reset();
+          for (const field of EDITABLE_FIELDS) editForm.elements[field].value = property[field] ?? "";
+          $("editPropertyName").textContent = property.title;
+          const message = $("editPropertyMessage");
+          const save = $("savePropertyEdit");
+          const fields = $("editPropertyFields");
+          const editor = window.AfraOwnerEditor.create($("editPropertyDetails"), safeImageUrl, validateImages);
+          propertyAction.editor = editor;
+          fields.disabled = save.disabled = true;
+          showMessage(message, "در حال دریافت امکانات و گالری…", "info");
+          editDialog.showModal();
+          try {
+            await editor.load(afraSupabase, property);
+            if (propertyAction?.editor !== editor) return;
+            hideMessage(message);
+            fields.disabled = save.disabled = false;
+            $("editListingName").focus();
+          } catch (error) {
+            if (propertyAction?.editor !== editor) return;
+            showMessage(message, error.message || "اطلاعات ویرایش دریافت نشد. دوباره فرم را باز کن.", "error");
+          }
           return;
         }
 
-        const inactiveCount = ownedProperties.filter(
-          property => property.is_active !== true
-        ).length;
-
-        $("listingStatusNumber").textContent = inactiveCount
-          ? formatNumber(inactiveCount) + " غیرفعال"
-          : "همه فعال";
-
-        ownedProperties.forEach(property => {
-          const card = document.createElement("article");
-          card.className = "property-card";
-
-          const details = document.createElement("div");
-
-          const title = document.createElement("h3");
-          title.textContent = property.title || "اقامتگاه بدون نام";
-
-          const price = document.createElement("p");
-          price.textContent =
-            "قیمت هر شب: " + formatNumber(property.price) + " تومان";
-
-          const id = document.createElement("p");
-          id.textContent = "شناسه اقامتگاه: " + property.id;
-
-          const status = document.createElement("span");
-          status.className = "property-state";
-          status.textContent = property.is_active === true
-            ? "فعال در سایت"
-            : "غیرفعال یا در انتظار بررسی";
-
-          details.append(title, price, id, status);
-          card.appendChild(details);
-          list.appendChild(card);
-        });
-
-        await loadMyReservations();
+        $("hidePropertyNote").textContent = "«" + property.title +
+          "» از صفحات عمومی سایت برداشته می‌شود. رزروهای فعلی باقی می‌مانند و فعال‌سازی دوباره با مدیر است.";
+        hideMessage($("hidePropertyMessage"));
+        hideDialog.showModal();
       }
+
+      for (const [dialog, cancel] of [[editDialog, "cancelPropertyEdit"], [hideDialog, "cancelPropertyHide"]]) {
+        $(cancel).addEventListener("click", () => dialog.close());
+        dialog.addEventListener("cancel", event => { if (isSavingPropertyAction) event.preventDefault(); });
+        dialog.addEventListener("close", () => {
+          const previous = propertyAction;
+          propertyAction = null;
+          previous?.editor?.dispose();
+          if (previous?.button.isConnected) {
+            previous.button.focus();
+          } else if (previous) {
+            propertiesList.querySelector('[data-property-id="' + CSS.escape(previous.property.id) +
+              '"] [data-property-action="edit"]')?.focus();
+          }
+        });
+      }
+
+      propertiesList.addEventListener("click", event => {
+        const action = event.target.closest("button[data-property-action]");
+        if (action) void openPropertyAction(action);
+      });
+
+      function editedPropertyValues(property) {
+        const fields = new FormData(editForm);
+        const changes = {};
+        for (const field of EDITABLE_FIELDS) {
+          const text = String(fields.get(field) ?? "").trim();
+          const value = NUMERIC_FIELDS.has(field) ? (text ? Number(text) : null) : text;
+          const previous = NUMERIC_FIELDS.has(field) && property[field] != null
+            ? Number(property[field]) : (property[field] ?? (NUMERIC_FIELDS.has(field) ? null : ""));
+          if (value !== previous) changes[field] = value;
+        }
+        if (!String(fields.get("title") || "").trim() || !String(fields.get("location") || "").trim()) {
+          throw new Error("نام و موقعیت نمایشی اقامتگاه را وارد کن.");
+        }
+        return changes;
+      }
+
+      async function savePropertyAction(dialog, message, save, cancel, getChanges, successText) {
+        if (!propertyAction || save.disabled || isSavingPropertyAction || !isOwnerApproved()) return;
+        const {property} = propertyAction;
+        hideMessage(message);
+        isSavingPropertyAction = true;
+        save.disabled = cancel.disabled = true;
+        dialog.setAttribute("aria-busy", "true");
+
+        try {
+          const changes = getChanges(property);
+          if (!Object.keys(changes).length && dialog !== editDialog) {
+            dialog.close();
+            return;
+          }
+          let data;
+          if (dialog === editDialog) {
+            const editor = propertyAction.editor;
+            const draft = editor.read();
+            if (!Object.keys(changes).length && !Object.keys(draft.specs).length && !draft.photos) {
+              dialog.close();
+              return;
+            }
+            $("editPropertyFields").disabled = true;
+            showMessage(message, draft.photos?.files.length ? "در حال بارگذاری عکس‌ها…" : "در حال ذخیرهٔ تغییرات…", "info");
+            const photos = await editor.preparePhotos(draft.photos, uploadPropertyImages);
+            const result = await afraSupabase.rpc("afra_edit_owner_listing", {
+              p_property_id: property.id,
+              p_expected_property: property.updated_at,
+              p_expected_specs: draft.version,
+              p_specs_exists: draft.hasSpecs,
+              p_listing: changes,
+              p_specs: draft.specs,
+              p_photos: photos?.payload ?? null
+            });
+            if (result.error) {
+              const code = result.error.code || "";
+              if ((/^[A-Z0-9]{5}$/.test(code) && !code.startsWith("08")) || code === "PGRST202") {
+                await editor.discardUploads(removeUploadedImages);
+              }
+              if (code === "PGRST202" || code === "42883") {
+                throw new Error("امکانات ویرایش هنوز در Supabase فعال نشده است. مدیر باید فایل owner-listing-edit.sql را اجرا کند.");
+              }
+              throw result.error;
+            }
+            data = result.data;
+            editor.committed();
+          } else {
+            const query = afraSupabase.from("properties")
+              .update({...changes, updated_at: new Date().toISOString()})
+              .eq("id", property.id).eq("owner_id", currentUser.id);
+            const filtered = property.updated_at == null
+              ? query.is("updated_at", null) : query.eq("updated_at", property.updated_at);
+            const result = await filtered.select(PROPERTY_FIELDS).maybeSingle();
+            if (result.error) throw result.error;
+            data = result.data;
+          }
+          if (!data) {
+            throw new Error("اطلاعات اقامتگاه تغییر کرده یا دسترسی کافی نیست. صفحه را تازه کن و دوباره تلاش کن.");
+          }
+
+          const updated = {...property, ...data};
+          if (dialog === editDialog && Object.hasOwn(data, "gallery_cover")) updated.galleryCover = data.gallery_cover;
+          ownedProperties = ownedProperties.map(item => item.id === property.id ? updated : item);
+          renderMyProperties();
+          dialog.close();
+          showMessage(propertyListMessage, successText, "success");
+        } catch (error) {
+          showMessage(message, error.message || "ذخیره تغییرات انجام نشد.", "error");
+        } finally {
+          isSavingPropertyAction = false;
+          save.disabled = cancel.disabled = false;
+          $("editPropertyFields").disabled = false;
+          dialog.removeAttribute("aria-busy");
+        }
+      }
+
+      editForm.addEventListener("submit", event => {
+        event.preventDefault();
+        void savePropertyAction(editDialog, $("editPropertyMessage"), $("savePropertyEdit"),
+          $("cancelPropertyEdit"), editedPropertyValues, "تغییرات اقامتگاه ذخیره شد.");
+      });
+
+      $("hidePropertyForm").addEventListener("submit", event => {
+        event.preventDefault();
+        void savePropertyAction(hideDialog, $("hidePropertyMessage"), $("confirmPropertyHide"),
+          $("cancelPropertyHide"), () => ({is_active: false}), "اقامتگاه از نمایش عمومی خارج شد.");
+      });
 
       async function loadMyReservations() {
         if (isLoadingReservations) return;
@@ -939,7 +1335,28 @@
         }
       }
 
-      async function initializeDashboard() {
+      async function loadOwnerWallet(ownerId) {
+        $("ownerWallet").hidden = false;
+        try {
+          const {data, error} = await afraSupabase.from("afra_wallet_balances")
+            .select("balance_toman").eq("account_type", "owner").eq("owner_user_id", ownerId).maybeSingle();
+          if (error) throw error;
+          $("ownerWalletAmount").textContent = formatNumber(data?.balance_toman ?? 0) + " تومان";
+        } catch (_) {
+          $("ownerWalletAmount").textContent = "ماندهٔ کیف پول دریافت نشد.";
+        }
+      }
+
+      function showLoginForm() {
+        $("approvalStatus").textContent = "ورود به حساب لازم است";
+        $("ownerStatusNumber").textContent = "وارد نشده";
+        $("listingStatusNumber").textContent = "غیرفعال";
+        loginPanel.hidden = false;
+        setEmpty($("propertiesList"), "ابتدا وارد حساب مالک شو.");
+        setEmpty($("reservationsList"), "ابتدا وارد حساب مالک شو.");
+      }
+
+      async function initializeDashboard(signedInUser = null) {
         if (!window.afraSupabase || !window.afraOwnerAuth) {
           $("approvalStatus").textContent = "خطای اتصال";
 
@@ -955,55 +1372,54 @@
         }
 
         try {
-          const { data: sessionData, error: sessionError } =
-            await afraSupabase.auth.getSession();
-
-          if (sessionError) throw sessionError;
-
-          currentUser = sessionData.session?.user || null;
-
-          if (!currentUser) {
-            window.location.replace(LOGIN_PAGE);
-            return;
+          if (!signedInUser) {
+            const { data, error } = await afraSupabase.auth.getUser();
+            if (error?.name === "AuthSessionMissingError" || error?.code === "session_not_found" ||
+                (!error && !data?.user)) {
+              showLoginForm();
+              return;
+            }
+            if (error) throw error;
+            signedInUser = data.user;
           }
 
-          const {profile} = await window.afraOwnerAuth.ensureOwnerProfile(afraSupabase,currentUser);
-          ownerProfile = profile;
-
-          if (!ownerProfile) {
+          const { profile } = await window.afraOwnerAuth.ensureOwnerProfile(afraSupabase, signedInUser);
+          if (!profile) {
+            showLoginForm();
             $("approvalStatus").textContent = "پروفایل مالک پیدا نشد";
-            $("ownerStatusNumber").textContent = "نامشخص";
-            $("listingStatusNumber").textContent = "نامشخص";
-            $("propertyCount").textContent = "۰";
-            $("pendingReservationCount").textContent = "۰";
-
-            setEmpty(
-              $("propertiesList"),
-              "پروفایل مالک پیدا نشد. ثبت‌نام مالک را بررسی کن."
-            );
-
-            setEmpty(
-              $("reservationsList"),
-              "پروفایل مالک پیدا نشد."
-            );
-
             showMessage(
-              pageMessage,
-              "برای این حساب پروفایل مالک پیدا نشد. اگر تازه ثبت‌نام کردی، ایجاد پروفایل در Supabase را بررسی کن.",
+              loginMessage,
+              "این حساب پروندهٔ مالک ندارد. با حساب مالک وارد شو یا ثبت‌نام مالک را کامل کن.",
               "error"
             );
             return;
           }
 
-          $("ownerName").textContent =
-            ownerProfile.full_name || "همسفر عزیز";
+          currentUser = signedInUser;
+          ownerProfile = profile;
+          const fullName = [profile.full_name, currentUser.user_metadata?.full_name]
+            .find(name => typeof name === "string" && name.trim());
+          const firstName = fullName?.trim().split(/\s+/u)[0];
+          $("ownerHeaderEmail").textContent = currentUser.email || "";
+          const greeting = $("ownerGreeting");
+          greeting.textContent = firstName ? "خوش اومدی، " + firstName + " عزیز!" : "به پنل مالک خوش اومدی!";
+          loginPanel.hidden = true;
+          logoutButton.hidden = false;
+          hideMessage(pageMessage);
+          hideMessage(loginMessage);
 
-          if (ownerProfile.approval_status === "approved") {
+          if (isOwnerApproved()) {
             $("approvalStatus").textContent =
               "حساب مالک تأیید شده است";
             $("ownerStatusNumber").textContent = "تأییدشده";
             addPropertyButton.disabled = false;
+            $("refreshOwnerProperties").disabled = false;
+            refreshReservationsButton.disabled = false;
+            document.querySelectorAll("[data-approved-owner]").forEach(element => { element.hidden = false; });
+            document.dispatchEvent(new Event("afra:owner-approved"));
+            void loadOwnerWallet(currentUser.id);
 
+            if (window.location.hash === "#new-listing") showPropertyForm();
             await loadMyProperties();
             return;
           }
@@ -1079,6 +1495,41 @@
         }
       }
 
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (loginButton.disabled) return;
+        hideMessage(loginMessage);
+        loginButton.disabled = true;
+        loginButton.textContent = "در حال ورود…";
+        const passwordInput = $("ownerLoginPassword");
+
+        try {
+          const { data, error } = await afraSupabase.auth.signInWithPassword({
+            email: $("ownerLoginEmail").value.trim(),
+            password: passwordInput.value
+          });
+          if (error) throw error;
+          if (!data?.session || !data.user) {
+            showMessage(loginMessage, "ورود کامل نشد. دوباره تلاش کن.", "error");
+            return;
+          }
+          passwordInput.value = "";
+          await initializeDashboard(data.user);
+          if (loginPanel.hidden) $("ownerGreeting").focus();
+        } catch (error) {
+          const messages = {
+            email_not_confirmed: "ابتدا ایمیلت را از طریق گزینهٔ «وارد کردن کد تأیید ایمیل» تأیید کن.",
+            invalid_credentials: "ایمیل یا رمز عبور درست نیست."
+          };
+          const message = messages[error?.code] || "ورود انجام نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.";
+          showMessage(loginMessage, message, "error");
+        } finally {
+          passwordInput.value = "";
+          loginButton.disabled = false;
+          loginButton.textContent = "ورود به حساب";
+        }
+      });
+
       addPropertyButton.addEventListener("click", showPropertyForm);
 
       $("closeFormButton").addEventListener("click", closePropertyForm);
@@ -1103,205 +1554,98 @@
         );
       });
 
-      imageInput.addEventListener("change", () => {
-        selectedFiles = Array.from(imageInput.files || []);
-        hideMessage(formMessage);
+      async function saveListing(submission, images) {
+        return afraSupabase.rpc("afra_submit_owner_listing", {
+          p_property_id: submission.id,
+          p_listing: submission.listing,
+          p_specs: submission.specs,
+          p_image_urls: images
+        });
+      }
 
-        if (!selectedFiles.length) {
-          resetImagePreview();
-          return;
-        }
-
-        try {
-          validateFiles(selectedFiles);
-          renderImagePreview(selectedFiles);
-        } catch (error) {
-          imageInput.value = "";
-          selectedFiles = [];
-          resetImagePreview();
-          showMessage(formMessage, error.message, "error");
-        }
-      });
+      function listingError(error) {
+        return ["PGRST202", "42883"].includes(error.code)
+          ? "هنوز SQL ثبت اقامتگاه فعال نشده است. مدیر باید فایل owner-listing.sql را در Supabase اجرا کند."
+          : error.message || "ثبت اقامتگاه انجام نشد.";
+      }
 
       propertyForm.addEventListener("submit", async event => {
         event.preventDefault();
+        if (isSubmittingProperty || !isOwnerApproved()) return;
 
-        if (isSubmittingProperty) return;
-
-        hideMessage(formMessage);
-
-        if (!isOwnerApproved()) {
-          showMessage(
-            formMessage,
-            "حساب مالک تأیید نشده است؛ امکان ثبت اقامتگاه وجود ندارد.",
-            "error"
-          );
-          return;
-        }
-
-        const title = $("propertyTitle").value.trim();
-        const location = $("propertyLocation").value.trim();
-        const category = $("propertyCategory").value;
-        const capacity = Number($("propertyCapacity").value);
-        const price = Number($("propertyPrice").value);
-        const description = $("propertyDescription").value.trim();
-        const files = Array.from(imageInput.files || []);
-
-        if (!title || !location || !category || !description) {
-          showMessage(
-            formMessage,
-            "لطفاً همه موارد الزامی را تکمیل کن.",
-            "error"
-          );
-          return;
-        }
-
-        if (!Number.isInteger(capacity) || capacity < 1 || capacity > 100) {
-          showMessage(
-            formMessage,
-            "ظرفیت باید عددی بین ۱ تا ۱۰۰ باشد.",
-            "error"
-          );
-          return;
-        }
-
-        if (!Number.isSafeInteger(price) || price <= 0) {
-          showMessage(
-            formMessage,
-            "قیمت هر شب باید یک عدد صحیح و بیشتر از صفر باشد.",
-            "error"
-          );
-          return;
-        }
-
-        try {
-          validateFiles(files);
-        } catch (error) {
-          showMessage(formMessage, error.message, "error");
-          return;
+        let submission = pendingListing;
+        let files;
+        if (!submission) {
+          try {
+            const cover = coverPicker.read();
+            if (cover.length !== 1) throw new Error("عکس اصلی اقامتگاه را انتخاب کن.");
+            files = [...cover, ...galleryPicker.read()];
+            const fields = listingForm.read();
+            submission = {...fields, id: crypto.randomUUID(), images: []};
+          } catch (error) {
+            showMessage(formMessage, error.message, "error");
+            return;
+          }
         }
 
         isSubmittingProperty = true;
+        propertyFormFields.inert = true;
         submitPropertyButton.disabled = true;
         addPropertyButton.disabled = true;
         $("closeFormButton").disabled = true;
         $("cancelFormButton").disabled = true;
-        imageInput.disabled = true;
-
-        submitPropertyButton.textContent =
-          "در حال ثبت اطلاعات و بارگذاری عکس‌ها...";
-
-        let uploadedImages = [];
-        let savedProperty = false;
-        let savedPropertyTitle = "";
+        submitPropertyButton.textContent = "در حال ثبت اقامتگاه…";
 
         try {
-          showMessage(
-            formMessage,
-            "در حال بارگذاری عکس‌ها؛ لطفاً این صفحه را نبند.",
-            "info"
-          );
-
-          uploadedImages = await uploadPropertyImages(files);
-
-          // مالکیت و غیرفعال بودن اولیه اقامتگاه باید با RLS دیتابیس نیز کنترل شود.
-          const propertyPayload = {
-            title,
-            location,
-            category,
-            capacity,
-            price,
-            image_url: uploadedImages[0].url,
-            description,
-            owner_id: currentUser.id,
-            is_active: false
-          };
-
-          const { data: property, error: propertyError } =
-            await afraSupabase
-              .from("properties")
-              .insert(propertyPayload)
-              .select("id,title,price")
-              .single();
-
-          if (propertyError) {
-            throw new Error(
-              "ذخیره اقامتگاه ناموفق بود: " + propertyError.message
-            );
+          if (!pendingListing) {
+            const {error} = await saveListing(submission, null);
+            if (error) throw new Error(listingError(error));
+            showMessage(formMessage, "در حال بارگذاری عکس‌ها…", "info");
+            submission.images = await uploadPropertyImages(files, submission.id);
+            pendingListing = submission;
           }
-
-          if (!property || property.id == null) {
-            throw new Error(
-              "اقامتگاه ذخیره شد، اما شناسه آن از دیتابیس دریافت نشد. وضعیت ثبت را بررسی کن."
-            );
+          showMessage(formMessage, "در حال ذخیرهٔ قیمت‌ها، امکانات و موقعیت…", "info");
+          const {data, error} = await saveListing(submission, submission.images.map(image => image.url));
+          if (error) {
+            const sqlRejected = /^[A-Z0-9]{5}$/.test(error.code || "") && !error.code.startsWith("08");
+            if (sqlRejected || ["PGRST202", "PGRST301"].includes(error.code)) {
+              await removeUploadedImages(submission.images);
+              pendingListing = null;
+              throw new Error(listingError(error));
+            }
+            throw error;
           }
+          if (data !== submission.id) throw new Error("پاسخ ذخیره‌سازی ناقص بود.");
 
-          savedProperty = true;
-          savedPropertyTitle = property.title || title;
-
-          // شناسه را بدون تبدیل نوع ارسال می‌کنیم تا با نوع ستون property_id سازگار باشد.
-          const galleryRows = uploadedImages.map(image => ({
-            property_id: property.id,
-            image_url: image.url,
-            sort_order: image.sortOrder
-          }));
-
-          const { error: galleryError } = await afraSupabase
-            .from("property_images")
-            .insert(galleryRows);
-
+          pendingListing = null;
           propertyForm.reset();
-          selectedFiles = [];
-          resetImagePreview();
+          listingForm.reset();
+          coverPicker.update();
+          galleryPicker.update();
           propertyFormPanel.classList.remove("open");
 
-          await loadMyProperties();
-
-          if (galleryError) {
-            console.error("Gallery insert error:", galleryError);
-
-            showMessage(
-              pageMessage,
-              "اقامتگاه «" + savedPropertyTitle +
-              "» ذخیره شد؛ اما ثبت گالری کامل نشد. خطای دیتابیس: " +
-              galleryError.message +
-              " مجوز INSERT جدول property_images و نوع ستون property_id را بررسی کن.",
-              "warning"
-            );
-          } else {
-            showMessage(
-              pageMessage,
-              "اقامتگاه «" + savedPropertyTitle +
-              "» با موفقیت ثبت شد و برای بررسی مدیر ارسال شد. تا تأیید مدیر، در فهرست عمومی نمایش داده نمی‌شود.",
-              "success"
-            );
+          const submitted = {...submission.listing, id: submission.id, is_active: false, image_url: submission.images[0]?.url};
+          ownedProperties = [submitted, ...ownedProperties.filter(item => item.id !== submitted.id)];
+          renderMyProperties();
+          showMessage(propertyListMessage, "اقامتگاه «" + submission.listing.title +
+            "» برای بررسی مدیر ارسال شد.", "success");
+          try {
+            await loadMyProperties();
+          } catch (error) {
+            console.warn("Could not refresh the owner property list:", error);
           }
+          addPropertyButton.focus();
         } catch (error) {
-          console.error("Property submission error:", error);
-
-          if (!savedProperty && uploadedImages.length) {
-            await removeUploadedImages(uploadedImages);
-          }
-
-          const prefix = savedProperty
-            ? "اقامتگاه ذخیره شده، اما یکی از مراحل بعدی کامل نشد: "
-            : "";
-
-          showMessage(
-            formMessage,
-            prefix + (error.message || "خطای ناشناخته"),
-            "error"
-          );
+          showMessage(formMessage, pendingListing
+            ? "نتیجهٔ ثبت هنوز مشخص نیست. «بررسی دوبارهٔ ثبت» را بزن تا همین درخواست بدون ثبت تکراری بررسی شود."
+            : error.message || "ثبت اقامتگاه انجام نشد.", "error");
         } finally {
           isSubmittingProperty = false;
+          propertyFormFields.inert = Boolean(pendingListing);
           submitPropertyButton.disabled = false;
           $("closeFormButton").disabled = false;
           $("cancelFormButton").disabled = false;
-          imageInput.disabled = false;
-
-          submitPropertyButton.textContent =
-            "ثبت و ارسال برای بررسی";
-
+          submitPropertyButton.textContent = pendingListing ? "بررسی دوبارهٔ ثبت" : "ثبت و ارسال برای بررسی";
           addPropertyButton.disabled = !isOwnerApproved();
         }
       });
@@ -1311,11 +1655,11 @@
         hideMessage(pageMessage);
 
         try {
-          const { error } = await afraSupabase.auth.signOut();
+          const { error } = await afraSupabase.auth.signOut({ scope: "local" });
 
           if (error) throw error;
 
-          window.location.replace(LOGIN_PAGE);
+          window.location.reload();
         } catch (error) {
           showMessage(
             pageMessage,
@@ -1331,8 +1675,12 @@
       initializeDashboard();
     })();
   </script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
-<script defer src="afra-header.js?v=header20261119"></script>
+  <script defer src="afra-map-places.js"></script>
+  <script defer src="afra-vector-map.js?v=owner-listing-20261125"></script>
+<script defer src="afra-finance-requests.js?v=scenario-1"></script>
+<script defer src="afra-settlement.js"></script>
+<script defer src="afra-property-arrival.js?v=scenario-1"></script>
+<script defer src="afra-platform.js?v=owner-session2"></script>
+
 </body>
 </html>

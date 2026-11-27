@@ -1,0 +1,59 @@
+/* Keep native form, keyboard and assistive technology behavior across browsers. */
+select:not([multiple]):is(:not([size]), [size="1"]) {
+  border-radius: 12px;
+}
+
+@supports (appearance: base-select) {
+  select:not([multiple]):is(:not([size]), [size="1"]),
+  select:not([multiple]):is(:not([size]), [size="1"])::picker(select) {
+    appearance: base-select !important;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) {
+    justify-content: space-between;
+    align-items: center;
+    gap: .55em;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"])::picker-icon {
+    flex: none;
+    color: var(--afra-title, #876100);
+  }
+
+  select:open::picker-icon { rotate: 180deg; }
+
+  select:not([multiple]):is(:not([size]), [size="1"])::picker(select) {
+    margin-block: 6px;
+    max-block-size: min(45dvh, 300px);
+    padding: 5px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--afra-ui-stroke, #dbe2dd);
+    border-radius: 13px;
+    background: var(--afra-ui-surface, #fff);
+    color: var(--afra-ui-foreground, #202938);
+    box-shadow: 0 12px 32px #080c2633;
+    font: inherit;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) option {
+    min-block-size: 44px;
+    gap: .7em;
+    padding: 7px 11px;
+    border-radius: 8px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--afra-title, #876100);
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--afra-title, #876100) 14%, transparent);
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) option:checked { font-weight: 700; }
+}

@@ -1,0 +1,180 @@
+.owner-dashboard {
+  --owner-accent: var(--afra-title, #876100);
+  --owner-ink: var(--afra-ui-foreground, #24332d);
+  --owner-muted: var(--afra-ui-secondary, #555f73);
+  --owner-border: var(--afra-ui-stroke, #dce4de);
+  --owner-surface: var(--afra-ui-surface, #fff);
+}
+
+html[data-afra-theme] .owner-dashboard .owner-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 4vw, 48px);
+  padding: clamp(21px, 4vw, 44px);
+  min-height: 186px;
+  overflow: hidden;
+  background: linear-gradient(124deg, #17172a, #233452) !important;
+  border: 1px solid var(--owner-border);
+  color: #f5f6fa;
+}
+
+.owner-welcome-copy { min-inline-size: 0; }
+.owner-welcome-copy h1 { color: #ffdc56 !important; }
+.owner-welcome-copy p { color: #dce2ed !important; }
+
+.owner-welcome-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 12vw, 132px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 219 90 / .32);
+  border-radius: 30%;
+  background: radial-gradient(ellipse at 28% 24%, rgb(255 214 71 / .17), transparent 67%), #1b253f;
+  box-shadow: 0 0 0 12px rgb(255 217 92 / .045), 0 0 0 24px rgb(255 217 92 / .025);
+}
+
+.owner-welcome-mark img { width: 54%; height: auto; }
+.owner-navigation { gap: 8px; margin-block-end: 16px; }
+.owner-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.owner-dashboard .stats .stat {
+  display: grid;
+  align-content: center;
+  min-height: 90px;
+  padding: 13px 17px;
+}
+
+.owner-dashboard .stats .stat strong { font-size: clamp(16px, 2vw, 23px); }
+
+.owner-list-toolbar, .owner-stay-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.owner-list-toolbar button { min-height: 44px; }
+.owner-list-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.owner-list-count { color: var(--owner-muted); margin: 13px 0 8px; }
+.owner-list-count:empty { display: none; }
+.owner-properties .property-list { display: block; min-inline-size: 0; }
+.owner-property-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 13px; overflow: hidden;
+  border: 1px solid var(--owner-border); background: var(--owner-surface); font-size: 14px; }
+.owner-property-table th, .owner-property-table td { padding: 12px 9px; text-align: start; vertical-align: middle;
+  border-block-end: 1px solid var(--owner-border); overflow-wrap: anywhere; }
+.owner-property-table th { background: color-mix(in srgb, var(--owner-accent) 9%, var(--owner-surface));
+  color: var(--owner-muted); font-size: 13px; }
+.owner-property-table tbody tr:last-child td { border-block-end: 0; }
+.owner-property-table td:first-child { min-width: 138px; }
+.owner-property-table td:last-child { width: 225px; }
+.owner-stay-entity { display: flex; align-items: center; gap: 8px; color: var(--owner-accent); }
+.owner-stay-entity img { flex: none; width: 66px; height: 52px; object-fit: cover; border-radius: 8px; }
+.owner-cell-label { display: none; }
+
+.owner-publication-state {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  margin-block-end: 6px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #694400;
+  background: #fff1cd;
+}
+
+.owner-publication-state[data-active="true"] { color: #14543b; background: #d8f6e7; }
+html[data-afra-theme="dark"] .owner-publication-state { color: #ffdf9c; background: #463724; }
+html[data-afra-theme="dark"] .owner-publication-state[data-active="true"] { color: #a7efcf; background: #203c36; }
+
+.owner-dashboard .owner-stay-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--owner-border);
+  border-radius: 9px;
+  background: var(--afra-control-bg, #f5f7f5);
+  color: var(--owner-accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.owner-dashboard .owner-stay-action:hover { border-color: var(--owner-accent); }
+.owner-dashboard .owner-hide-action { color: #932b20; }
+html[data-afra-theme="dark"] .owner-dashboard .owner-hide-action { color: #ffb9ab; }
+.owner-dashboard :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--owner-accent);
+  outline-offset: 3px;
+}
+
+.owner-dashboard .owner-dialog {
+  width: min(820px, calc(100% - 26px));
+  max-height: calc(100dvh - 26px);
+  padding: clamp(16px, 4vw, 25px);
+  border: 1px solid var(--owner-border);
+  border-radius: 17px;
+  background: var(--owner-surface);
+  color: var(--owner-ink);
+  box-shadow: 0 24px 75px rgb(0 0 0 / .38);
+  overflow: auto;
+}
+
+.owner-dialog[open] { animation: owner-appear 180ms ease-out both; }
+.owner-dialog::backdrop { background: rgb(8 10 24 / .72); }
+.owner-dashboard .owner-dialog--compact { width: min(448px, calc(100% - 26px)); }
+.owner-dialog h2 { margin: 0 0 5px; font-size: 21px; color: var(--owner-accent); }
+.owner-dialog-note { margin: 0 0 15px; color: var(--owner-muted); overflow-wrap: anywhere; }
+.owner-edit-fields { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.owner-edit-sections { display: grid; gap: 15px; margin-block-start: 18px; }
+.owner-edit-sections [hidden] { display: none !important; }
+.owner-edit-sections h3 { font-size: 15px; margin: 0; }
+.owner-edit-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 115px), 1fr)); gap: 8px; }
+.owner-edit-photos:empty { display: none; }
+.owner-edit-photos img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; }
+.owner-edit-photo { min-inline-size: 0; padding: 4px; border: 1px solid var(--owner-border); border-radius: 8px; }
+.owner-edit-photo button { min-height: 44px; font-size: 12px; margin-block-start: 4px; }
+.owner-edit-photo[data-removed="true"] img { opacity: .4; }
+.owner-dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 12px; }
+.owner-dialog-actions button { min-height: 44px; }
+
+@keyframes owner-appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-dialog[open] { animation: none; }
+  .owner-dashboard .owner-stay-action { transition: none; }
+}
+
+@media (max-width: 830px) {
+  .owner-property-table { display: block; border: 0; background: transparent; overflow: visible; }
+  .owner-property-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .owner-property-table tbody { display: grid; gap: 10px; }
+  .owner-property-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 10px; background: var(--owner-surface); border: 1px solid var(--owner-border); border-radius: 12px; }
+  .owner-property-table tbody td { min-width: 0; width: auto; padding: 6px; border: 0; }
+  .owner-property-table td:first-child, .owner-property-table td:last-child { grid-column: 1 / -1; min-width: 0; width: auto; }
+  .owner-property-table td:last-child { border-block-start: 1px solid var(--owner-border); margin-block-start: 4px; padding-block-start: 10px; }
+  .owner-property-table td:nth-child(n+2):not(:last-child) .owner-cell-label { display: block; color: var(--owner-muted); font-size: 12px; }
+}
+
+@media (max-width: 550px) {
+  html[data-afra-theme] .owner-dashboard .owner-welcome { min-height: 0; gap: 14px; }
+  .owner-welcome-mark { width: 57px; box-shadow: 0 0 0 7px rgb(255 217 92 / .045); }
+  .owner-dashboard .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .owner-dashboard .stats .stat { padding: 10px; min-height: 75px; }
+  .owner-dashboard .stats .stat span { font-size: 12px; }
+  .owner-list-filters { grid-template-columns: minmax(0, 1fr); }
+  .owner-stay-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); }
+}
+
+html[data-afra-theme="light"] #reservationsPanel .panel-heading h2,
+html[data-afra-theme="light"] #reservationsPanel #refreshReservationsButton {
+  color: #0f0f23 !important;
+}

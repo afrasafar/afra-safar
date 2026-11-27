@@ -9,7 +9,7 @@ body[data-afra-page="index.html"] .header {
   height:64px !important;
   z-index:800 !important;
   overflow:visible !important;
-  background:rgba(15,21,19,.87) !important;
+  background:rgba(26,26,46,.87) !important;
   -webkit-backdrop-filter:blur(15px) !important;
   backdrop-filter:blur(15px) !important;
 }
@@ -157,7 +157,7 @@ body[data-afra-page="index.html"] #mainNav.nav {
   z-index:825 !important;
   border:1px solid rgba(255,255,255,.24) !important;
   border-radius:0 0 17px 17px !important;
-  background:rgba(25,28,28,.97) !important;
+  background:rgba(26,26,46,.97) !important;
   -webkit-backdrop-filter:blur(20px) !important;
   backdrop-filter:blur(20px) !important;
   box-shadow:0 18px 45px rgba(0,0,0,.36) !important;

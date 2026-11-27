@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5faf6",
-  "theme_color": "#235347",
+  "background_color": "#0f0f23",
+  "theme_color": "#1a1a2e",
   "icons": [
     {
       "src": "assets/afra-icon.svg",

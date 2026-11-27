@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-20",
+  "source_version": 9,
+  "html_pages": 85,
+  "css_files": 21,
+  "inline_js_syntax_checks": 103,
+  "external_js_syntax_checks": 16,
+  "functional_checks": 12,
+  "seo_checks": 9,
+  "static_missing_references": 0,
+  "duplicate_html_ids": 0,
+  "syntax_errors": 0,
+  "prerendered_public_pages": 13,
+  "noindex_pages": 67,
+  "restored_font_files": 6,
+  "domain_required_for_final_build": true,
+  "production_release_published": false,
+  "browser_visual_testing_completed": false,
+  "database_migration_applied": "20261120181602",
+  "production_data_rows_changed": 0
+}

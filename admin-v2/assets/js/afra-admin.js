@@ -22,6 +22,7 @@
     history: ["تاریخچه رزروها", "فهرست رزروها و وضعیت پرداخت ثبت‌شده"],
     reports: ["گزارش رزروها", "شاخص‌ها از داده‌های فعلی پایگاه داده"],
     analytics: ["آمار و تحلیل", "تحلیل رزرو، آگهی و پشتیبانی"],
+    wallet: ["کیف پول افراسفر", "سهم ۱۰٪ از پرداخت‌های تأییدشده"],
     revenue: ["گزارش پرداخت‌ها", "جمع مبالغ ثبت‌شده در رزروها؛ پرداخت فقط با گردش امن تأیید می‌شود"],
     transactions: ["تراکنش‌های رزرو", "مشاهده وضعیت و مرجع پرداخت رزروها"],
     invoices: ["پرداخت‌های تأییدشده", "مبالغ و کدهای رزرو ثبت‌شده در سامانه"],
@@ -36,11 +37,11 @@
     { id: "properties", label: "اقامتگاه‌ها", icon: "fa-house-user", children: [["properties", "فهرست اقامتگاه‌ها", `${root}admin-v2/pages/products/index.html`], ["propertyCreate", "افزودن اقامتگاه", `${root}admin-v2/pages/products/create.html`], ["categories", "دسته‌بندی‌ها", `${root}admin-v2/pages/products/categories.html`]] },
     { id: "bookings", label: "رزروها", icon: "fa-calendar-check", children: [["bookings", "درخواست‌های جدید", `${root}admin-v2/pages/orders/new.html`], ["history", "تاریخچه رزروها", `${root}admin-v2/pages/orders/history.html`], ["reports", "گزارش رزروها", `${root}admin-v2/pages/orders/reports.html`]] },
     { id: "analytics", label: "آمار و تحلیل", icon: "fa-chart-bar", href: `${root}admin-v2/pages/analytics.html` },
-    { id: "finance", label: "پرداخت‌ها", icon: "fa-coins", children: [["revenue", "گزارش پرداخت‌ها", `${root}admin-v2/pages/finance/revenue.html`], ["transactions", "تراکنش‌های رزرو", `${root}admin-v2/pages/finance/transactions.html`], ["invoices", "پرداخت‌های تأییدشده", `${root}admin-v2/pages/finance/invoices.html`]] },
+    { id: "finance", label: "پرداخت‌ها", icon: "fa-coins", children: [["wallet", "کیف پول افراسفر", `${root}admin-v2/pages/finance/wallet.html`], ["revenue", "گزارش پرداخت‌ها", `${root}admin-v2/pages/finance/revenue.html`], ["transactions", "تراکنش‌های رزرو", `${root}admin-v2/pages/finance/transactions.html`], ["invoices", "پرداخت‌های تأییدشده", `${root}admin-v2/pages/finance/invoices.html`]] },
     { id: "support", label: "پشتیبانی", icon: "fa-headset", href: `${root}admin-v2/pages/support.html` },
     { id: "reviews", label: "نظرات", icon: "fa-star", href: `${root}admin-v2/pages/reviews.html` },
     { id: "settings", label: "سامانه و خروجی", icon: "fa-cog", children: [["settings", "وضعیت سامانه", `${root}admin-v2/pages/settings/general.html`], ["backup", "خروجی داده‌ها", `${root}admin-v2/pages/settings/backup.html`]] },
-    { id: "site", label: "صفحات افراسفر", icon: "fa-globe", children: [["home", "صفحهٔ اصلی سایت", `${root}index.html`], ["search", "جست‌وجوی اقامتگاه", `${root}search.html`], ["map", "نقشهٔ اقامتگاه‌ها", `${root}map.html`], ["payments", "بررسی پرداخت‌ها", `${root}admin-payments.html`]] }
+    { id: "site", label: "صفحات افراسفر", icon: "fa-globe", children: [["home", "صفحهٔ اصلی سایت", `${root}index.html`], ["search", "جست‌وجوی اقامتگاه", `${root}search.html`], ["map", "نقشهٔ اقامتگاه‌ها", `${root}map.html`], ["payments", "بررسی پرداخت‌ها", `${root}admin-payments.html`], ["content", "ویرایش محتوای عمومی", `${root}admin-content.html`], ["discounts", "تخفیف اقامتگاه‌ها", `${root}admin-discounts.html`]] }
   ];
 
   const toast = message => {
@@ -188,16 +189,96 @@
     const week = new Date(); week.setDate(week.getDate() - 7);
     const recent = reservations.filter(x => new Date(x.created_at) >= week).length;
     const paid = reservations.filter(x => x.payment_status === "paid").reduce((sum, x) => sum + Number(x.payment_amount || 0), 0);
-    return `<section class="grid grid-4 mb-2">${card("رزروهای ۷ روز", fa(recent), "fa-calendar-week")}${card("درآمد تأییدشده", money(paid), "fa-coins")}${card("نرخ پرداخت", reservations.length ? `${fa(Math.round(100 * reservations.filter(x => x.payment_status === "paid").length / reservations.length))}٪` : "۰٪", "fa-chart-line")}${card("آگهی فعال", fa(properties.filter(x => x.is_active).length), "fa-house-user")}</section><section class="grid grid-2"><article class="card"><h2>میزان پشتیبانی باز</h2><p class="stat-value">${fa(tickets.filter(x => x.status !== "closed").length)}</p><p>از ${fa(tickets.length)} تیکت ثبت‌شده</p></article><article class="card"><h2>نظرات منتظر بررسی</h2><p class="stat-value">${fa(reviews.filter(x => x.moderation_status === "pending").length)}</p><p>میانگین امتیاز ثبت‌شده: ${reviews.length ? (reviews.reduce((n, x) => n + Number(x.score || 0), 0) / reviews.length).toFixed(1) : "—"}</p></article></section>`;
+    return `<section class="grid grid-4 mb-2">${card("رزروهای ۷ روز", fa(recent), "fa-calendar-week")}${card("کل پرداخت‌های تأییدشده", money(paid), "fa-coins")}${card("نرخ پرداخت", reservations.length ? `${fa(Math.round(100 * reservations.filter(x => x.payment_status === "paid").length / reservations.length))}٪` : "۰٪", "fa-chart-line")}${card("آگهی فعال", fa(properties.filter(x => x.is_active).length), "fa-house-user")}</section><section class="grid grid-2"><article class="card"><h2>میزان پشتیبانی باز</h2><p class="stat-value">${fa(tickets.filter(x => x.status !== "closed").length)}</p><p>از ${fa(tickets.length)} تیکت ثبت‌شده</p></article><article class="card"><h2>نظرات منتظر بررسی</h2><p class="stat-value">${fa(reviews.filter(x => x.moderation_status === "pending").length)}</p><p>میانگین امتیاز ثبت‌شده: ${reviews.length ? (reviews.reduce((n, x) => n + Number(x.score || 0), 0) / reviews.length).toFixed(1) : "—"}</p></article></section>`;
   };
 
+  const wallet = async () => {
+    await requireAdmin();
+    const {data, error} = await window.afraSupabase.rpc("get_afra_wallet_summary");
+    if (error) throw error;
+    if (data?.platform !== true || data.currency !== "TOMAN" || data.balance == null || !Number.isFinite(Number(data.balance))) {
+      throw new Error("خلاصهٔ کیف پول افراسفر دریافت نشد.");
+    }
+    const ledger = await window.afraSupabase.from("afra_wallet_transactions")
+      .select("reservation_id,entry_type,amount_toman,created_at").eq("account_type", "platform")
+      .order("created_at", {ascending:false}).limit(50);
+    if (ledger.error) throw ledger.error;
+    const names = {booking_credit:"کارمزد رزرو",booking_refund:"برگشت کارمزد رزرو",manual_adjustment:"اصلاح مانده"};
+    const rows = (ledger.data || []).map(entry => `<tr><td>${esc(names[entry.entry_type] || "ثبت مالی")}</td><td>${money(entry.amount_toman)}</td><td dir="ltr">${esc(entry.reservation_id || "—")}</td><td>${esc(date(entry.created_at))}</td></tr>`).join("");
+    return `<section class="grid grid-2 mb-2">${card("ماندهٔ ثبت‌شدهٔ کیف پول افراسفر", money(data.balance), "fa-coins")}${card("تعداد ثبت‌های مالی", fa(data.entries), "fa-receipt")}</section><section class="card"><p>از هر پرداخت تأییدشده، ۱۰٪ برای افراسفر و باقی مبلغ برای مالک در دفتر مالی ثبت می‌شود.</p><a class="btn btn-secondary btn-sm" href="${root}admin-v2/pages/finance/revenue.html">گزارش کل پرداخت‌ها</a><p>ماندهٔ دفتر مالی، وضعیت واریز بانکی را نشان نمی‌دهد.</p></section><section class="card"><h2>۵۰ گردش آخر کیف پول افراسفر</h2>${rows ? table(["نوع ثبت", "مبلغ", "شناسهٔ رزرو", "زمان"], rows) : "<p>گردشی ثبت نشده است.</p>"}</section>`;
+  };
+
+  const financeRequestStates = {pending:"در انتظار", reviewing:"در دست بررسی", rejected:"رد شده"};
+  async function financeRequests() {
+    const {data,error}=await window.afraSupabase.from("afra_finance_requests")
+      .select("id,kind,reservation_id,amount_toman,reason,state,admin_note,created_at")
+      .order("created_at",{ascending:false}).limit(100);
+    if (error) return empty("درخواست‌های مالی در دسترس نیستند. وضعیت اجرای بستهٔ دیتابیس را بررسی کنید.");
+    const rows=(data||[]).map(r=>`<form class="card ap-stack" data-finance-request="${esc(r.id)}" data-current-state="${esc(r.state)}">
+      <h3>${r.kind==="payout" ? "درخواست تسویه" : "درخواست لغو و بررسی استرداد"}</h3>
+      <p>${esc(financeRequestStates[r.state]||r.state)} · ${esc(date(r.created_at))}</p>
+      <p>${r.kind==="payout" ? money(r.amount_toman) : "شناسهٔ رزرو: "+esc(r.reservation_id)}</p>
+      <p>${esc(r.reason)}</p>
+      ${r.state!=="rejected" ? `<label class="field"><span>وضعیت رسیدگی</span>
+        <select class="input" name="state"><option value="reviewing">در دست بررسی</option><option value="rejected">رد شده</option></select></label>
+        <label class="field"><span>پاسخ برای درخواست‌دهنده</span><textarea class="input" name="note" maxlength="500">${esc(r.admin_note)}</textarea></label>
+        <button type="submit" class="btn btn-primary">ثبت نتیجهٔ بررسی</button><p role="status"></p>`
+      : (r.admin_note ? `<p>${esc(r.admin_note)}</p>` : "")}
+    </form>`);
+    return `<section class="card mt-2"><div class="section-head"><div><h2>درخواست‌های تسویه و استرداد</h2>
+      <p>این بخش برای بررسی درخواست است. گردش واقعی وجه در دفتر مالی ثبت می‌شود.</p></div></div>
+      ${rows.length ? `<div class="grid grid-2">${rows.join("")}</div>` : "<p>درخواستی برای نمایش وجود ندارد.</p>"}</section>`;
+  }
+
+  const paymentReport = `<section class="card mt-2" data-payment-report>
+    <h2>گزارش دوره‌ای پرداخت‌های تأییدشده</h2><p>دوره‌ها بر اساس زمان تهران گروه‌بندی می‌شوند و گزارش فقط دوره‌های دارای پرداخت را نشان می‌دهد.</p>
+    <div class="toolbar"><label class="field"><span>بازهٔ گزارش</span><select class="input" name="period">
+      <option value="day">روزانه</option><option value="month">ماهانه</option><option value="year">سالانه</option>
+    </select></label><button type="button" class="btn btn-secondary" disabled>دانلود CSV</button></div>
+    <div data-report-rows role="status"></div></section>`;
+
+  function bindPaymentReport(panel) {
+    if (!panel) return;
+    const select=panel.querySelector("select"),out=panel.querySelector("[data-report-rows]");
+    const save=panel.querySelector("button");
+    let reports=[],sequence=0;
+    async function refresh() {
+      const request=++sequence;
+      save.disabled=true;reports=[];
+      out.textContent="در حال خواندن گزارش…";
+      try {
+        const {data,error}=await window.afraSupabase.rpc("afra_payment_period_totals",{p_period:select.value});
+        if (request!==sequence) return;
+        if (error) throw error;
+        reports=data||[];
+        const rows=reports.map(r=>`<tr><td data-label="شروع دوره">${esc(day(r.period_start))}</td>
+          <td data-label="تعداد پرداخت">${fa(r.paid_count)}</td><td data-label="مجموع">${money(r.total_toman)}</td></tr>`).join("");
+        out.innerHTML=table(["شروع دوره","تعداد پرداخت","مجموع"],rows);
+        save.disabled=!reports.length;
+      } catch (error) {
+        if (request===sequence) out.textContent=failText(error);
+      }
+    }
+    select.addEventListener("change",refresh);
+    save.addEventListener("click",()=>{
+      if (!reports.length) return;
+      const lines=reports.map(r=>[r.period_start,Number(r.paid_count),Number(r.total_toman)].join(","));
+      const blob=new Blob(["\ufeff","period_start,paid_count,total_toman\r\n",lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+      const url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download=`afrasafar-payments-${select.value}.csv`;link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),0);
+    });
+    void refresh();
+  }
+
   const finance = async (mode = "all") => {
-    const data = await query("reservations", "id,reservation_code,guest_name,property_id,payment_status,payment_method,payment_amount,payment_reference,payment_paid_at,created_at", 1000);
+    const data = await query("reservations", "id,reservation_code,guest_name,property_id,status,check_in,check_out,payment_status,payment_method,payment_amount,payment_reference,payment_paid_at,created_at", 1000);
     const filtered = mode === "paid" ? data.filter(x => x.payment_status === "paid") : data;
     const props = await propertyMap(filtered.map(x => x.property_id));
     const paid = data.filter(x => x.payment_status === "paid").reduce((n, x) => n + Number(x.payment_amount || 0), 0);
-    const rows = filtered.map(x => `<tr><td data-label="کد رزرو">${esc(x.reservation_code || x.id.slice(0, 8))}</td><td data-label="مسافر">${esc(x.guest_name)}</td><td data-label="اقامتگاه">${esc(props[x.property_id]?.title || "—")}</td><td data-label="روش پرداخت">${esc(x.payment_method || "—")}</td><td data-label="مبلغ">${money(x.payment_amount || 0)}</td><td data-label="وضعیت">${badge(x.payment_status, statusNames)}</td><td data-label="شناسه بانکی" dir="ltr">${esc(x.payment_reference || "—")}</td><td data-label="زمان تأیید">${date(x.payment_paid_at)}</td></tr>`).join("");
-    return `<section class="grid grid-4 mb-2">${card("مجموع واریز تأییدشده", money(paid), "fa-coins")}${card("پرداخت‌های تأییدشده", fa(data.filter(x => x.payment_status === "paid").length), "fa-check-circle")}${card("در انتظار بررسی", fa(data.filter(x => x.payment_status === "receipt_submitted").length), "fa-receipt")}${card("رزروهای دیده‌شده", fa(data.length), "fa-calendar-check")}</section><section class="card"><div class="section-head"><div><h2>اطلاعات پرداخت رزروها</h2><p>تأیید یا استرداد وجه از این جدول انجام نمی‌شود.</p></div><a class="btn btn-primary btn-sm" href="${root}admin-payments.html">ورود به گردش امن بررسی پرداخت</a></div>${table(["کد رزرو", "مسافر", "اقامتگاه", "روش", "مبلغ", "وضعیت", "مرجع", "زمان تأیید"], rows)}</section>`;
+    const rows = filtered.map(x => `<tr><td data-label="کد رزرو">${esc(x.reservation_code || x.id.slice(0, 8))}</td><td data-label="مسافر">${esc(x.guest_name)}</td><td data-label="اقامتگاه">${esc(props[x.property_id]?.title || "—")}</td><td data-label="روش پرداخت">${esc(x.payment_method || "—")}</td><td data-label="مبلغ">${money(x.payment_amount || 0)}</td><td data-label="وضعیت">${badge(x.payment_status, statusNames)}</td><td data-label="شناسه بانکی" dir="ltr">${esc(x.payment_reference || "—")}</td><td data-label="زمان تأیید">${date(x.payment_paid_at)}</td><td>${esc(window.AfraSettlement.label(x))}</td></tr>`).join("");
+    const requests = mode === "all" ? await financeRequests() : "";
+    return `<section class="grid grid-4 mb-2">${card("مجموع واریز تأییدشده", money(paid), "fa-coins")}${card("پرداخت‌های تأییدشده", fa(data.filter(x => x.payment_status === "paid").length), "fa-check-circle")}${card("در انتظار بررسی", fa(data.filter(x => x.payment_status === "receipt_submitted").length), "fa-receipt")}${card("رزروهای دیده‌شده", fa(data.length), "fa-calendar-check")}</section><section class="card"><div class="section-head"><div><h2>اطلاعات پرداخت رزروها</h2><p>تاریخ تسویه در این جدول برنامه‌ریزی‌شده است.</p></div><a class="btn btn-primary btn-sm" href="${root}admin-payments.html">ورود به گردش امن بررسی پرداخت</a></div>${table(["کد رزرو", "مسافر", "اقامتگاه", "روش", "مبلغ", "وضعیت", "مرجع", "زمان تأیید", "تاریخ برنامه‌ریزی‌شدهٔ تسویه"], rows)}</section>${requests}${page === "revenue" ? paymentReport : ""}`;
   };
 
   const support = async () => {
@@ -222,7 +303,7 @@
 
   const backup = async () => `<section class="card"><div class="section-head"><div><h2>خروجی محلی</h2><p>فقط داده‌هایی که حساب مدیر با RLS اجازه خواندن آن‌ها را دارد صادر می‌شوند.</p></div></div><p>یک خروجی JSON از اقامتگاه‌ها، رزروها، میزبان‌ها، تیکت‌ها و نظرات دانلود می‌شود. فایل فقط روی دستگاه شما ذخیره می‌شود و نسخه پشتیبان سمت سرور ایجاد نمی‌کند.</p><button class="btn btn-primary" type="button" data-action="export">ساخت و دانلود JSON</button><div id="export-result" role="status"></div></section>`;
 
-  const renderers = { dashboard, users, hosts, roles, properties, propertyCreate, categories, bookings: () => bookings(false), history: () => bookings(true), reports, analytics, revenue: () => finance("paid"), transactions: () => finance("all"), invoices: () => finance("paid"), support, reviews, settings, backup };
+  const renderers = { dashboard, users, hosts, roles, properties, propertyCreate, categories, bookings: () => bookings(false), history: () => bookings(true), reports, analytics, wallet, revenue: () => finance("paid"), transactions: () => finance("all"), invoices: () => finance("paid"), support, reviews, settings, backup };
   async function renderPage() {
     const target = $("#admin-content");
     try { target.innerHTML = await (renderers[page] || dashboard)(); bindPage(target); }
@@ -230,6 +311,7 @@
   }
 
   function bindPage(target) {
+    bindPaymentReport(target.querySelector("[data-payment-report]"));
     propertyManager?.bind(target);
     bookingManager?.bind(target);
     const tables = new Set([...target.querySelectorAll("[data-table-search],[data-table-filter]")].map(x => x.dataset.tableSearch || x.dataset.tableFilter));
@@ -267,6 +349,24 @@
         if (!data) throw new Error("نظر تغییر نکرد؛ فهرست و دسترسی مدیر را بررسی کنید.");
         toast("وضعیت نظر ذخیره شد."); await renderPage();
       } catch (e) { toast(failText(e)); button.disabled = false; }
+    }));
+    target.querySelectorAll("[data-finance-request]").forEach(form => form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const button=form.querySelector("button");
+      if (button.disabled) return;
+      button.disabled=true;
+      const status=form.querySelector('[role="status"]');
+      try {
+        await requireAdmin();
+        const {data,error}=await window.afraSupabase.from("afra_finance_requests")
+          .update({state:form.elements.state.value,admin_note:form.elements.note.value.trim()||null,updated_at:new Date().toISOString()})
+          .eq("id",form.dataset.financeRequest).eq("state",form.dataset.currentState).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error("این درخواست تغییر کرده است؛ صفحه را تازه کنید.");
+        toast("نتیجهٔ بررسی ذخیره شد.");
+        await renderPage();
+      } catch (error) { status.textContent=failText(error); }
+      finally { button.disabled=false; }
     }));
     target.querySelectorAll(".ticket-form").forEach(form => form.addEventListener("submit", async event => {
       event.preventDefault(); const button = form.querySelector("button[type=submit]"); button.disabled = true;

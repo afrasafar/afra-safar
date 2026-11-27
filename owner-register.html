@@ -7,9 +7,6 @@
     <meta name="theme-color" content="#0f0f23">
     <title>ثبت‌نام مالک اقامتگاه | افرا سفر</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <style>
         * {
             box-sizing: border-box;
@@ -128,6 +125,27 @@
             cursor: wait;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
+        .verification-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .verification-actions button {
+            flex: 1 1 145px;
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid var(--afra-glass-line, #dce6df);
+            border-radius: 12px;
+            font: inherit;
+            cursor: pointer;
+        }
+
         .message {
             display: none;
             margin-top: 17px;
@@ -180,23 +198,26 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
+    <link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
     <script defer src="afra-theme.js?v=video20261119"></script>
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=navy-gold-20261125">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
 </head>
 
 <body data-afra-page="owner-register.html">
@@ -207,6 +228,7 @@
             <p>سفر، آرامش، خاطره</p>
         </header>
 
+        <div id="ownerRegistration">
         <section class="heading">
             <h2>ثبت‌نام مالک اقامتگاه</h2>
             <p>
@@ -292,10 +314,36 @@
                 aria-live="polite"
             ></div>
         </form>
+        <p class="bottom"><a id="showEmailCode" href="#verify-email">کد تأیید ایمیل دریافت کرده‌ام</a></p>
+        </div>
+
+        <section id="verify-email" aria-labelledby="emailVerificationTitle" hidden>
+            <header class="heading">
+                <h2 id="emailVerificationTitle" tabindex="-1">تأیید ایمیل مالک</h2>
+                <p id="emailVerificationHelp">کد یک‌بارمصرفی را که به ایمیلت فرستاده شده وارد کن. اگر ایمیل لینک تأیید دارد، باز کردن همان لینک هم کافی است.</p>
+            </header>
+            <form id="ownerEmailVerifyForm">
+                <div class="field">
+                    <label for="ownerVerificationEmail">ایمیل ثبت‌نام</label>
+                    <input type="email" id="ownerVerificationEmail" autocomplete="email" dir="ltr" maxlength="254" required>
+                </div>
+                <div class="field">
+                    <label for="ownerVerificationCode">کد تأیید ایمیل</label>
+                    <input type="text" id="ownerVerificationCode" inputmode="numeric" autocomplete="one-time-code"
+                           dir="ltr" maxlength="10" aria-describedby="emailVerificationHelp" required>
+                </div>
+                <button class="submit-btn" type="submit">تأیید ایمیل</button>
+            </form>
+            <div class="verification-actions">
+                <button type="button" id="resendOwnerEmailCode">ارسال دوبارهٔ کد</button>
+                <button type="button" id="backToOwnerSignup">بازگشت به ثبت‌نام</button>
+            </div>
+            <div id="ownerEmailVerifyMessage" class="message" role="status" aria-live="polite"></div>
+        </section>
 
         <div class="bottom">
             قبلاً ثبت‌نام کردی؟
-            <a href="owner-login.html">ورود به حساب مالک</a>
+            <a id="ownerAccountLink" href="owner-dashboard.html">ورود به حساب مالک</a>
         </div>
 
         <a class="back" href="index.html">← بازگشت به صفحه اصلی</a>
@@ -304,7 +352,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
-<script src="afra-owner-auth.js"></script>
+    <script src="afra-owner-auth.js"></script>
+    <script src="afra-owner-email-verification.js"></script>
 
     <script>
         const form = document.getElementById("registerForm");
@@ -361,7 +410,8 @@
             if (
                 !window.afraSupabase ||
                 !window.afraSupabase.auth ||
-                !window.afraOwnerAuth
+                !window.afraOwnerAuth ||
+                !window.afraOwnerEmailVerification
             ) {
                 showMessage(
                     "ارتباط با سرویس ثبت‌نام برقرار نشد. فایل supabase.js و اتصال اینترنت را بررسی کن.",
@@ -398,24 +448,15 @@
                     );
                 }
 
-                /*
-                 * The live database does not contain the previously assumed trigger.
-                 * If email confirmation is required (data.session=null), the owner
-                 * profile is created at the first successful email/password login.
-                 */
-
                 if (!data.session) {
-                    showMessage(
-                        "حساب ثبت شد. ایمیلت را بررسی کن و لینک تأیید را باز کن. پس از تأیید ایمیل می‌توانی وارد حساب شوی. وضعیت مالک تا تأیید مدیریت در انتظار می‌ماند.",
-                        "success"
-                    );
-
                     form.reset();
+                    window.afraOwnerEmailVerification.open(email);
                     return;
                 }
 
                 const {profile} = await window.afraOwnerAuth.ensureOwnerProfile(afraSupabase, data.user);
                 if (!profile) throw new Error("ثبت پرونده مالک ممکن نشد.");
+                document.getElementById("ownerAccountLink").textContent = "رفتن به پنل مالک";
                 showMessage(
                     "حساب با موفقیت ساخته شد. پروفایل مالک ثبت شده و وضعیت آن در انتظار تأیید مدیریت است. تا زمان تأیید، امکان ثبت اقامتگاه نداری.",
                     "success"
@@ -462,8 +503,8 @@
             }
         });
     </script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-platform.js?v=scenario-20261125"></script>
 <script defer src="afra-header.js?v=header20261119"></script>
 </body>
 </html>

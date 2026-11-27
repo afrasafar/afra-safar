@@ -4,40 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f0f23">
-  <meta name="description" content="سوابق و مانده واقعی">
-  <title>کیف پول | افرا سفر</title>
+  <meta name="description" content="سوابق پرداخت تأییدشدهٔ رزروهای مسافر">
+  <title>پرداخت‌های من | افرا سفر</title>
   <link rel="icon" href="assets/afra-icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script id="afraThemeBootstrap">(function(){var p='dark';try{var v=localStorage.getItem('afra-theme-preference');if(v==='dark'||v==='light'||v==='auto')p=v;}catch(e){}var d=p==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-afra-theme',d);document.documentElement.setAttribute('data-afra-theme-choice',p);document.documentElement.style.colorScheme=d;})();</script>
-  <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <script defer src="afra-theme.js?v=video20261119"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase.js"></script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-platform.js?v=guest-wallet-2"></script>
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
-  <script defer src="afra-mobile-nav.js?v=1"></script>
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=trips-nav-20261125">
+  <link rel="stylesheet" href="afra-mobile-nav.css?v=trips-nav-20261125">
+  
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="admin-v2/assets/css/font-awesome.min.css"><link rel="stylesheet" href="admin-v2/assets/css/app.css"><link rel="stylesheet" href="admin-v2/assets/css/afra-admin-overrides.css"><link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
+<script defer src="afra-guest-layout.js"></script>
 </head>
-<body data-afra-page="wallet.html">
-  <main id="ap-root" data-module="wallet" aria-label="کیف پول"></main>
+<body data-page="guest" data-afra-page="wallet.html">
+  <button class="menu-button" aria-controls="guest-sidebar" aria-expanded="false" aria-label="منوی مسافر"><i class="fas fa-bars"></i></button><div class="sidebar-overlay"></div>
+ <aside class="app-sidebar" id="guest-sidebar"><a class="brand" href="index.html"><img src="images/afra-safar-logo.png" width="36" height="40" alt=""><span><strong>افراسفر</strong><small>پنل مسافر</small></span></a><nav class="sidebar-nav" aria-label="حساب مسافر"><a class="nav-link" href="guest-dashboard.html"><i class="fas fa-tachometer-alt" aria-hidden="true"></i>داشبورد مسافر</a><a class="nav-link" href="account-bookings.html"><i class="fas fa-calendar-check" aria-hidden="true"></i>سفرهای من</a><a class="nav-link active" aria-current="page" href="wallet.html"><i class="fas fa-wallet" aria-hidden="true"></i>کیف پول</a><a class="nav-link" href="favorites.html"><i class="fas fa-heart" aria-hidden="true"></i>علاقه‌مندی‌ها</a><a class="nav-link" href="messages.html"><i class="fas fa-comments" aria-hidden="true"></i>گفت‌وگوها</a><a class="nav-link" href="notifications.html"><i class="fas fa-bell" aria-hidden="true"></i>اعلان‌ها</a><a class="nav-link" href="support.html"><i class="fas fa-headset" aria-hidden="true"></i>پشتیبانی</a></nav></aside>
+ <div class="app-main"><header class="app-header"><div class="page-title"><h1></h1><p></p></div><a class="btn btn-secondary btn-sm" href="index.html">بازگشت به خانه</a></header><main class="page-content" id="ap-root" data-module="wallet" aria-label="پرداخت‌های من"></main></div>
   <noscript>برای استفاده از جست‌وجو و پنل‌های افرا سفر لازم است JavaScript در مرورگر فعال باشد.</noscript>
-<script defer src="afra-header.js?v=header20261119"></script>
+
 </body>
 </html>

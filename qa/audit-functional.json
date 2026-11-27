@@ -1,0 +1,53 @@
+{
+  "kind": "isolated JavaScript tests with synthetic data; no browser or production writes",
+  "checks": [
+    {
+      "name": "Confirmation uses the ownership-checking RPC",
+      "passed": true
+    },
+    {
+      "name": "Overlap error is shown without false success",
+      "passed": true
+    },
+    {
+      "name": "Empty confirmation response is rejected",
+      "passed": true
+    },
+    {
+      "name": "Rejection checks the current pending state",
+      "passed": true
+    },
+    {
+      "name": "Stale rejection cannot report success",
+      "passed": true
+    },
+    {
+      "name": "Signed-out caller cannot mutate reservations",
+      "passed": true
+    },
+    {
+      "name": "Account without an owned property cannot mutate",
+      "passed": true
+    },
+    {
+      "name": "Cancelled action cannot mutate reservations",
+      "passed": true
+    },
+    {
+      "name": "Concurrent clicks call the confirmation RPC once",
+      "passed": true
+    },
+    {
+      "name": "Property canonical preserves its ID and omits tracking parameters",
+      "passed": true
+    },
+    {
+      "name": "Missing domain does not invent a canonical URL",
+      "passed": true
+    },
+    {
+      "name": "Property metadata updates without duplicate tags",
+      "passed": true
+    }
+  ]
+}

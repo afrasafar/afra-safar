@@ -1,5 +1,5 @@
 /*
- * Afra Safar — ADMIN-V2 visual theme, navy and gold palette from the reference video
+ * Afra Safar — ADMIN-V2 visual theme, navy and gold dashboard palette
  * Shared visual layer: palette, typography, surfaces, readable emphasis,
  * focus and dashboard motion. Existing page geometry and data flows are retained.
  * Load this file after the existing Afra Safar stylesheets on every page.
@@ -337,7 +337,7 @@ html:root[data-afra-theme] body :is(.search-box, .search-panel, .advanced-filter
   box-shadow: var(--afra-glass-shadow) !important;
 }
 html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm .search-button {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
   border-color: rgba(255, 215, 0, .48) !important;
   box-shadow: 0 8px 22px rgba(183, 121, 31, .20) !important;
@@ -377,7 +377,7 @@ html:root[data-afra-theme] body .afra-theme-switch {
   box-shadow: var(--afra-glass-shadow) !important;
 }
 html:root[data-afra-theme] body .afra-theme-switch:hover {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
   border-color: var(--accent) !important;
 }
@@ -429,7 +429,7 @@ html:root[data-afra-theme] body :is(
   .card-button, .afra-feature-action, .contact-button, .header-button,
   .mobile-contact, .ap-btn-primary, .ap-primary, .afv-action-button
 ) {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
   border-color: rgba(255, 215, 0, .42) !important;
   box-shadow: 0 8px 22px rgba(183, 121, 31, .20), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
@@ -478,7 +478,7 @@ html:root[data-afra-theme] body :is(table, th, td, .data-table) { border-color: 
 html:root[data-afra-theme] body :is(table, td, th) { color: var(--afra-ui-ink) !important; }
 html:root[data-afra-theme] body :is(th, thead, .data-table th) { background-color: var(--afra-dark-raised) !important; color: var(--afra-ui-muted) !important; }
 html:root[data-afra-theme] body tr:nth-child(even) { background-color: rgba(var(--afra-accent-rgb), .035); }
-html:root[data-afra-theme] body :is(.page-btn.active, .page-btn:hover) { color: #ffffff !important; background: var(--afra-action-gradient) !important; border-color: var(--accent) !important; }
+html:root[data-afra-theme] body :is(.page-btn.active, .page-btn:hover) { color: var(--afra-on-accent) !important; background: var(--afra-action-gradient) !important; border-color: var(--accent) !important; }
 html:root[data-afra-theme] body :is(.action-btn, .icon-button, .calendar-nav, .month-btn, .gallery-arrow, .lightbox-close) {
   color: var(--afra-ui-ink) !important;
   background-color: var(--afra-dark-raised) !important;
@@ -501,7 +501,7 @@ html:root[data-afra-theme] body :is(.calendar-nav, .calendar-day, .day, .date-ce
   border-color: var(--afra-glass-line) !important;
 }
 html:root[data-afra-theme] body :is(.calendar-day, .day, .date-cell).selected {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
   border-color: var(--accent) !important;
 }
@@ -548,7 +548,7 @@ html:root[data-afra-theme] body :is(.afra-coupon-dialog, .afra-coupon-card, .aut
   color: inherit;
 }
 html:root[data-afra-theme] body :is(.afra-coupon-icon, .afra-coupon-close, .afra-coupon-copy, .auth-close, .auth-logout) {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
   border-color: var(--afra-glass-line) !important;
 }
@@ -585,7 +585,7 @@ html:root[data-afra-theme] body :is(.afv-action-button, .afv-form-control, .afv-
 html:root[data-afra-theme] body :is(.afv-booking-divider, .afv-booking-summary, .reservation-detail, .guidance) { border-color: var(--afra-glass-line) !important; }
 html:root[data-afra-theme] body :is(.crumb, .cottage-breadcrumb, .luxury-breadcrumb, .afv-breadcrumb) { color: var(--afra-ui-muted) !important; }
 html:root[data-afra-theme] body :is(.crumb, .cottage-breadcrumb, .luxury-breadcrumb, .afv-breadcrumb) a { color: var(--afra-mist) !important; }
-html:root[data-afra-theme] body :is(.welcome, .admin-tab.active) { background: var(--afra-action-gradient) !important; color: #ffffff !important; }
+html:root[data-afra-theme] body :is(.welcome, .admin-tab.active) { background: var(--afra-action-gradient) !important; color: var(--afra-on-accent) !important; }
 html:root[data-afra-theme] body :is(.admin-tab, .login-box, .panel, .file-box, .reservation-card) { border-color: var(--afra-glass-line) !important; }
 
 /* ADMIN-V2 component color tokens, when these existing classes are present. */
@@ -595,7 +595,7 @@ html:root[data-afra-theme] body :is(.app-sidebar, .sidebar-profile, .app-header,
   border-color: var(--afra-glass-line) !important;
 }
 html:root[data-afra-theme] body :is(.brand-mark, .stat-icon, .list-icon, .entity-avatar, .menu-button) {
-  color: #ffffff !important;
+  color: var(--afra-on-accent) !important;
   background: var(--afra-action-gradient) !important;
 }
 html:root[data-afra-theme] body :is(.app-sidebar .brand strong, .page-title h1, .section-head h2, .section-head h3, .modal-head h2, .stat-value) {
@@ -630,7 +630,7 @@ html:root[data-afra-theme] body .maplibregl-popup-content {
 html:root[data-afra-theme] body .maplibregl-popup-tip { border-top-color: var(--afra-dark-surface) !important; }
 html:root[data-afra-theme] body .maplibregl-ctrl-attrib { background: rgba(26, 26, 46, .90) !important; color: #fff0a4 !important; }
 html:root[data-afra-theme] body .maplibregl-ctrl-attrib a { color: #ffe96b !important; }
-html:root[data-afra-theme] body .afra-map-point { background: #ffd700 !important; color: #ffffff !important; border-color: #ffed4e !important; }
+html:root[data-afra-theme] body .afra-map-point { background: #ffd700 !important; color: #0f0f23 !important; border-color: #ffed4e !important; }
 html:root[data-afra-theme] body .afra-map-alert { background: var(--afra-dark-surface) !important; color: var(--afra-ui-ink) !important; border-color: var(--afra-glass-line) !important; }
 
 /* Mobile: same color system on the existing responsive layout and controls. */
@@ -678,10 +678,10 @@ html:root[data-afra-theme="dark"] {
   --afra-ui-secondary: #aeb6c5;
 }
 html:root[data-afra-theme="light"] {
-  --afra-title: #235347;
-  --afra-mist: #235347;
-  --afra-gold: #235347;
-  --afra-ref-yellow: #235347;
+  --afra-title: #0f0f23;
+  --afra-mist: #876100;
+  --afra-gold: #876100;
+  --afra-ref-yellow: #876100;
   --afra-on-accent: #0f0f23;
   --afra-card-bg: linear-gradient(145deg, #ffffff, #edf0f8);
   --afra-glass-bg: rgba(255,255,255,.76);
@@ -1116,3 +1116,50 @@ html:root[data-afra-theme="light"] body img:is(.afra-brand-img,.afra-leaf-img,.a
     filter: brightness(0) !important;
   }
 }
+
+/* The dashboard palette also covers controls with page-specific selectors. */
+html:root[data-afra-theme="dark"] { --ap-brand-fg: var(--afra-on-accent); }
+html:root[data-afra-theme="dark"] body :is(.afra-theme-switch,.afra-appearance-menu,.ap-menu,.ap-toast) {
+  background: var(--afra-dark-surface) !important;
+  color: var(--afra-ui-ink) !important;
+  border-color: var(--afra-glass-line) !important;
+}
+html:root[data-afra-theme="dark"] body :is(.afra-theme-switch,.afra-appearance-menu button):hover {
+  background: var(--afra-dark-raised) !important;
+  color: var(--afra-title) !important;
+}
+html:root[data-afra-theme="dark"] body :is(.afra-appearance-menu button[aria-pressed="true"], .afra-mobile-nav a[aria-current]) {
+  color: var(--afra-title) !important;
+}
+html:root[data-afra-theme="dark"] body :is(.payment-info,.afra-feature-state,.ap-empty,.afra-region-real-label) {
+  background-color: var(--afra-dark-surface) !important;
+  color: var(--afra-ui-ink) !important;
+  border-color: var(--afra-glass-line) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm:is(.afra-home-search,.afra-search-v2) :is(.afra-primary-search-field,.afra-advanced-panel) {
+  background: var(--afra-dark-surface) !important;
+  border-color: var(--afra-glass-line) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm:is(.afra-home-search,.afra-search-v2) :is(.afra-field-label,.afra-search-title small,.date-trigger-value) {
+  color: var(--afra-ui-muted) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] :is(.afra-section-link,.afra-faq-contact,.afra-more-filters,.date-trigger-icon) {
+  color: var(--afra-title) !important;
+  border-color: var(--afra-glass-line) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm:is(.afra-home-search,.afra-search-v2) :is(.afra-search-submit,.search-button) {
+  background: var(--afra-action-gradient) !important;
+  color: var(--afra-on-accent) !important;
+  border-color: var(--afra-glass-line) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm:is(.afra-home-search,.afra-search-v2) :is(.afra-search-submit,.search-button):hover {
+  background: linear-gradient(135deg,#ffed4e,#ffd700) !important;
+  color: var(--afra-on-accent) !important;
+}
+html:root[data-afra-theme] body[data-afra-page="index.html"] #searchForm :is(.afra-search-submit,.search-button) :is(span,svg,i) { color: inherit !important; }
+html:root[data-afra-theme] body[data-afra-page="index.html"] .hero :is(h1,h1 span) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+html:root[data-afra-theme="light"] body :is(.section-heading h2, .benefits-intro h2, .section-head h2, .section-head h3, .eyebrow, .section-subtitle, .afra-kicker, .ap-eyebrow) { color: var(--afra-title) !important; }

@@ -7,9 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f0f23">
 <title>جزئیات اقامتگاه | افرا سفر</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -64,11 +61,6 @@ button,input,textarea,select{font-family:inherit}
 .divider{height:1px;background:var(--line);margin:20px 0}
 .book-btn{display:block;background:var(--green);color:#fff;text-align:center;border-radius:13px;padding:13px 16px;font-weight:800;margin-top:16px;transition:.2s;border:0}
 .book-btn:hover{background:var(--green2)}
-.telegram-btn{background:#e8f3fd;color:#174c3a}
-.telegram-connect-panel[hidden]{display:none!important}
-.telegram-connect-panel{margin-top:12px;padding:14px;border-radius:12px;border:1px solid #b8d8ed;background:#f0f8ff;color:#154c70;font-size:13px;line-height:1.9}
-.telegram-connect-panel a{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;background:#229ed9;color:#fff;border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none}
-.telegram-connect-panel .tg-connected{color:#17613d;font-weight:700}.telegram-connect-panel .tg-error{color:#8a3b18}
 .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
 .booking-form{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
 .booking-form h2{font-size:19px;margin:0 0 6px}
@@ -141,24 +133,28 @@ button,input,textarea,select{font-family:inherit}
   .day.booked::after{font-size:14px}
 }
 </style>
-    <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
+    <link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
     <script defer src="afra-theme.js?v=video20261119"></script>
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=trips-nav-20261125">
+  <link rel="stylesheet" href="afra-mobile-nav.css?v=trips-nav-20261125">
   <script defer src="afra-mobile-nav.js?v=1"></script>
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="مشخصات، تصاویر، ظرفیت و شرایط درخواست رزرو اقامتگاه در افرا سفر را بررسی کنید.">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
 </head>
 
 <body data-afra-page="property.html">
@@ -194,13 +190,17 @@ button,input,textarea,select{font-family:inherit}
         </div>
         <h2 class="section-title">درباره این اقامتگاه</h2>
         <div id="propertyDescription" class="description">برای دریافت اطلاعات بیشتر با میزبان تماس بگیرید.</div>
+        <section aria-labelledby="cancellation-policy-title">
+          <h2 id="cancellation-policy-title">شرایط لغو رزرو</h2>
+          <p id="cancellation-policy-text">در حال دریافت شرایط لغو…</p>
+        </section>
       </div>
     </section>
 
     <aside class="panel booking">
-      <div class="price-label">هزینه اقامت برای هر شب</div>
+      <div class="price-label">نرخ پایهٔ هر شب</div>
       <div id="propertyPrice" class="price">استعلام قیمت</div>
-      <div class="per-night">قیمت نهایی و تاریخ خالی با هماهنگی میزبان تأیید می‌شود.</div>
+      <div class="per-night">نرخ شب‌های انتخابی و مبلغ نهایی پس از بررسی میزبان اعلام می‌شود.</div>
       <div class="divider"></div>
       <div>درخواستت را ثبت کن تا برای بررسی تاریخ و هماهنگی با تو تماس بگیریم.</div>
 
@@ -216,11 +216,7 @@ button,input,textarea,select{font-family:inherit}
           <label for="guestPhone">شماره تماس *</label>
           <input id="guestPhone" name="guest_phone" type="tel" minlength="7" maxlength="20" autocomplete="tel" required placeholder="مثلاً 09123456789" inputmode="tel">
         </div>
-        <div class="form-field">
-          <label for="discountCode">کد تخفیف رزرو اول (اختیاری)</label>
-          <input id="discountCode" name="discount_code" type="text" maxlength="30" autocomplete="off" placeholder="AFRAFIRST" dir="ltr" style="text-align:left;text-transform:uppercase">
-          <small style="display:block;margin-top:6px;color:#718078;line-height:1.8">تخفیف ۸٪ برای اولین رزرو هر شماره موبایل؛ استفاده نهایی توسط سامانه بررسی می‌شود.</small>
-        </div>
+
 
         <input id="checkIn" name="check_in" type="hidden" required>
         <input id="checkOut" name="check_out" type="hidden" required>
@@ -230,6 +226,11 @@ button,input,textarea,select{font-family:inherit}
           <p class="calendar-description">روزهای دارای نشان 🌿 و پس‌زمینه قرمز، رزرو تأییدشده دارند.</p>
 
           <div id="calendarSelected" class="calendar-selected">ابتدا تاریخ ورود و سپس تاریخ خروج را انتخاب کن.</div>
+          <p id="priceQuoteStatus" role="status" hidden></p>
+          <details id="priceQuoteDetails" hidden>
+            <summary>ریز نرخ شب‌ها</summary>
+            <ul id="priceQuoteNights"></ul>
+          </details>
 
           <div class="calendar-top">
             <button id="prevMonth" class="month-btn" type="button" aria-label="ماه قبل">›</button>
@@ -274,10 +275,8 @@ button,input,textarea,select{font-family:inherit}
 
         <button id="reservationSubmit" class="book-btn submit-btn" type="submit">ثبت درخواست رزرو</button>
         <div id="reservationMessage" class="form-message" role="status" aria-live="polite"></div>
-        <div id="telegramConnectPanel" class="telegram-connect-panel" hidden aria-live="polite"></div>
       </form>
 
-      <a class="book-btn telegram-btn" href="https://t.me/+989117999884" target="_blank" rel="noopener noreferrer">گفت‌وگو در تلگرام</a>
       <div class="note">درخواست ثبت‌شده به معنی رزرو قطعی نیست؛ ابتدا تاریخ و ظرفیت بررسی می‌شود.</div>
     </aside>
   </div>
@@ -489,19 +488,18 @@ async function loadBookedDates(){
   renderCalendar();
 
   try{
-    const {data,error}=await afraSupabase.rpc('get_public_booked_dates',{
-      p_property_id:currentProperty.id
-    });
-
-    if(error)throw error;
-
-    const freshRanges=(Array.isArray(data)?data:[])
-      .filter(row=>row.check_in&&row.check_out)
-      .map(row=>({
-        start:String(row.check_in).slice(0,10),
-        end:String(row.check_out).slice(0,10)
-      }))
-      .filter(range=>range.start<range.end);
+    const [bookings, blocks] = await Promise.all([
+      afraSupabase.rpc('get_public_booked_dates', {p_property_id:currentProperty.id}),
+      afraSupabase.from('afra_property_blocks').select('start_date,end_date')
+        .eq('property_id',currentProperty.id).gt('end_date',todayISO())
+    ]);
+    if(bookings.error||blocks.error||!Array.isArray(bookings.data)||!Array.isArray(blocks.data)){
+      throw new Error('Availability could not be verified.');
+    }
+    const freshRanges = [
+      ...bookings.data.map(row=>({start:row.check_in,end:row.check_out})),
+      ...blocks.data.map(row=>({start:row.start_date,end:row.end_date}))
+    ].filter(range=>range.start&&range.end&&range.start<range.end);
 
     bookedRanges=freshRanges;
     calendarLoaded=true;
@@ -515,11 +513,11 @@ async function loadBookedDates(){
       $('checkOut').value='';
       selecting='checkin';
       updateSelectedDates();
-      $('calendarStatus').textContent='تقویم بروزرسانی شد؛ تاریخ‌های انتخاب‌شده با رزرو قطعی جدید تداخل داشتند و پاک شدند. تاریخ دیگری انتخاب کن.';
+      $('calendarStatus').textContent='تقویم بروزرسانی شد؛ تاریخ‌های انتخاب‌شده با تاریخ‌های غیرقابل رزرو تداخل داشتند و پاک شدند. تاریخ دیگری انتخاب کن.';
     }else{
       $('calendarStatus').textContent=bookedRanges.length
-        ? 'تقویم بروزرسانی شد. تاریخ‌های دارای رزرو قطعی با نشان 🌿 مشخص شده‌اند.'
-        : 'تقویم بروزرسانی شد؛ رزرو قطعی فعالی از دیتابیس دریافت نشد. آزادبودن نهایی هنگام ثبت درخواست بررسی می‌شود.';
+        ? 'تقویم بروزرسانی شد. روزهای رزروشده یا بسته با نشان 🌿 مشخص شده‌اند.'
+        : 'تقویم بروزرسانی شد؛ روز رزروشده یا بسته‌ای دریافت نشد. آزادبودن نهایی هنگام ثبت درخواست بررسی می‌شود.';
     }
 
   }catch(error){
@@ -542,9 +540,43 @@ function conflictsWithBooking(start,end){
   return bookedRanges.some(range=>start<range.end&&end>range.start);
 }
 
+let quoteSequence = 0;
+async function refreshPriceQuote(start, end) {
+  const ticket = ++quoteSequence;
+  const status = $('priceQuoteStatus');
+  const details = $('priceQuoteDetails');
+  const list = $('priceQuoteNights');
+  details.hidden = true;
+  list.replaceChildren();
+  status.hidden = !start || !end;
+  if (!start || !end || !currentProperty) return;
+  status.textContent = 'در حال محاسبهٔ مبلغ اقامت…';
+  try {
+    const {data, error} = await afraSupabase.rpc('get_property_price_quote', {
+      p_property_id: currentProperty.id, p_check_in: start, p_check_out: end
+    });
+    if (ticket !== quoteSequence) return;
+    const total = Number(data?.total);
+    if (error || data?.currency !== 'TOMAN' || !Array.isArray(data.days)
+        || !Number.isSafeInteger(total) || total <= 0) throw new Error('Invalid price quote');
+    const labels = {special:'نرخ ویژهٔ تاریخ',holiday:'تعطیلات خاص',weekend:'آخر هفته',weekday:'نرخ پایه'};
+    const rows = data.days.map(day => {
+      const item = document.createElement('li');
+      item.textContent = jalaliText(day.date)+' · '+(labels[day.type] || 'نرخ شب')+' · '+faNumber(Number(day.amount))+' تومان';
+      return item;
+    });
+    list.replaceChildren(...rows);
+    status.textContent = 'مبلغ برآوردی '+faNumber(rows.length)+' شب: '+money(total)+' · مبلغ هنگام تأیید رزرو ثبت می‌شود.';
+    details.hidden = false;
+  } catch (_) {
+    if (ticket === quoteSequence) status.textContent = 'قیمت این بازه دریافت نشد. دوباره تاریخ‌ها را انتخاب کنید.';
+  }
+}
+
 function updateSelectedDates(){
   $('checkInDisplay').value=jalaliText($('checkIn').value);
   $('checkOutDisplay').value=jalaliText($('checkOut').value);
+  void refreshPriceQuote($('checkIn').value, $('checkOut').value);
 
   if($('checkIn').value&&$('checkOut').value){
     $('calendarSelected').textContent='ورود: '+jalaliText($('checkIn').value)+' | خروج: '+jalaliText($('checkOut').value);
@@ -682,8 +714,8 @@ function renderCalendar(){
     const booked=isBookedNight(iso);
     if(booked){
       btn.classList.add('booked');
-      btn.setAttribute('aria-label',jalaliText(iso)+'؛ رزرو تأییدشده');
-      btn.title='رزرو تأییدشده';
+      btn.setAttribute('aria-label',jalaliText(iso)+'؛ رزروشده یا بسته');
+      btn.title='رزروشده یا بسته';
     }
 
     const checkIn=$('checkIn').value;
@@ -734,62 +766,6 @@ setInterval(()=>{
   }
 },60000);
 
-/* لینک امن اتصال تلگرام به همین رزرو؛ اگر مهاجرت دیتابیس انجام نشده باشد، ثبت رزرو را مختل نمی‌کند. */
-async function showTelegramConnectPanel(reservationCode, guestPhone){
-  const panel=$('telegramConnectPanel');
-  if(!panel)return;
-  panel.replaceChildren();
-  panel.hidden=false;
-  const loading=document.createElement('div');
-  loading.textContent='در حال آماده‌سازی اتصال تلگرام برای این رزرو…';
-  panel.appendChild(loading);
-  try{
-    const {data,error}=await afraSupabase.rpc('get_public_telegram_link',{
-      p_reservation_code:reservationCode,
-      p_guest_phone:guestPhone
-    });
-    if(error)throw error;
-    const payload=Array.isArray(data)?data[0]:data;
-    panel.replaceChildren();
-    if(!payload||payload.success!==true){
-      const note=document.createElement('div');
-      note.className='tg-error';
-      note.textContent=payload?.message?'اتصال تلگرام آماده نشد: '+payload.message:'لینک اتصال تلگرام از دیتابیس دریافت نشد.';
-      panel.appendChild(note);
-      return;
-    }
-    if(payload.linked===true){
-      const done=document.createElement('div');
-      done.className='tg-connected';
-      done.textContent='✅ حساب تلگرام شما قبلاً به این رزرو متصل شده است. پس از تأیید میزبان، پیام نتیجه و اطلاعات پرداخت در همان ربات ارسال می‌شود.';
-      panel.appendChild(done);
-      return;
-    }
-    if(typeof payload.link_token!=='string'||!/^[a-f0-9]{32}$/i.test(payload.link_token)){
-      const note=document.createElement('div');
-      note.className='tg-error';
-      note.textContent='کد اتصال این رزرو در دیتابیس موجود نیست. لطفاً صفحه را تازه‌سازی کنید.';
-      panel.appendChild(note);
-      return;
-    }
-    const info=document.createElement('div');
-    info.textContent='برای دریافت خودکار نتیجه بررسی رزرو و اطلاعات پرداخت در تلگرام، یک بار حساب تلگرام خود را به این رزرو متصل کنید:';
-    const link=document.createElement('a');
-    link.href='https://t.me/AfraSafarReserveBot?start='+encodeURIComponent(payload.link_token);
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.textContent='✈️ اتصال تلگرام به این رزرو';
-    panel.append(info,link);
-  }catch(error){
-    console.warn('Telegram link lookup failed:',error);
-    panel.replaceChildren();
-    const note=document.createElement('div');
-    note.className='tg-error';
-    note.textContent='دریافت لینک اتصال تلگرام ناموفق بود. دسترسی تابع get_public_telegram_link در Supabase را بررسی کنید.';
-    panel.appendChild(note);
-  }
-}
-
 /* ثبت درخواست رزرو */
 $('reservationForm').addEventListener('submit',submitReservation);
 
@@ -810,8 +786,9 @@ async function submitReservation(event){
   }
 
   const guestName=$('guestName').value.trim();
-  const guestPhone=$('guestPhone').value.trim();
-  const discountCode=$('discountCode').value.trim().toUpperCase();
+  const guestPhone=$('guestPhone').value
+    .replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15))
+    .replace(/\D/g, "").replace(/^(?:0098|98)/, "0");
   const checkIn=$('checkIn').value;
   const checkOut=$('checkOut').value;
   const guestCount=Number($('guestCount').value);
@@ -822,13 +799,8 @@ async function submitReservation(event){
     return;
   }
 
-  if(guestPhone.length<7||guestPhone.length>20){
+  if(guestPhone.length<8||guestPhone.length>20){
     showFormMessage('لطفاً شماره تماس معتبر وارد کن.','error');
-    return;
-  }
-
-  if(discountCode && discountCode!=='AFRAFIRST'){
-    showFormMessage('کد تخفیف معتبر نیست. کد رزرو اول AFRAFIRST است.','error');
     return;
   }
 
@@ -843,7 +815,7 @@ async function submitReservation(event){
   }
 
   if(conflictsWithBooking(checkIn,checkOut)){
-    showFormMessage('این بازه با رزرو تأییدشده تداخل دارد. تاریخ‌ها را دوباره انتخاب کن.','error');
+    showFormMessage('این بازه با روزهای رزروشده یا بسته تداخل دارد. تاریخ‌ها را دوباره انتخاب کن.','error');
     clearDates();
     return;
   }
@@ -866,12 +838,8 @@ async function submitReservation(event){
   button.disabled=true;
   button.textContent='در حال ثبت درخواست…';
   message.className='form-message';
-  if($('telegramConnectPanel')){ $('telegramConnectPanel').hidden=true; $('telegramConnectPanel').replaceChildren(); }
 
   try{
-    // Keep the original reservation RPC for ordinary bookings so the existing
-    // Supabase AFTER INSERT -> Make -> Telegram notification path is unchanged.
-    // Use the coupon wrapper only when the guest actually enters AFRAFIRST.
     const reservationParams={
       p_property_id:currentProperty.id,
       p_guest_name:guestName,
@@ -882,12 +850,7 @@ async function submitReservation(event){
       p_guest_message:guestMessage||null
     };
 
-    const {data,error}=discountCode
-      ? await afraSupabase.rpc('create_public_reservation_with_coupon',{
-          ...reservationParams,
-          p_discount_code:discountCode
-        })
-      : await afraSupabase.rpc('create_public_reservation',reservationParams);
+    const {data,error}=await afraSupabase.rpc('create_public_reservation',reservationParams);
 
     if(error)throw error;
 
@@ -897,21 +860,10 @@ async function submitReservation(event){
       throw new Error('کد پیگیری دریافت نشد. وضعیت ثبت درخواست را در دیتابیس بررسی کن.');
     }
 
-    showFormMessage(
-      'درخواست رزرو با موفقیت ثبت شد. کد پیگیری شما: '+
-      savedReservation.reservation_code+
-      (discountCode ? '. کد AFRAFIRST ثبت شد؛ اعتبار و تخفیف ۸٪ طبق قوانین سامانه بررسی می‌شود.' : '')+
-      '. درخواست تا زمان تأیید تاریخ، ظرفیت و قیمت از سوی میزبان قطعی نیست.',
-      'success'
-    );
-
-    await showTelegramConnectPanel(savedReservation.reservation_code,guestPhone);
-
-    $('reservationForm').reset();
-    $('guestCount').value='2';
-    clearDates();
-    await loadBookedDates();
-
+    window.AfraReservationFlow.openCheckout({
+      code:savedReservation.reservation_code,phone:guestPhone,title:currentProperty.title,
+      checkIn,checkOut,guests:guestCount
+    });
   }catch(error){
     console.error('ثبت درخواست رزرو ناموفق بود:',error);
     showFormMessage(
@@ -999,6 +951,7 @@ async function loadProperty(){
     });
 
     renderProperty(data,uniqueImages);
+    void loadCancellationPolicy(data.id);
 
     const nowParts=jalaliParts(new Date());
     calendarYear=nowParts.year;
@@ -1006,6 +959,7 @@ async function loadProperty(){
 
     renderCalendar();
     await loadBookedDates();
+    applySearchDates();
 
   }catch(error){
     console.error(error);
@@ -1013,9 +967,50 @@ async function loadProperty(){
   }
 }
 
+function applySearchDates() {
+  const params = new URLSearchParams(location.search);
+  const start = params.get('checkin');
+  const end = params.get('checkout');
+  const validDate = value => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+    const parsed = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0,10) === value;
+  };
+  if (!calendarLoaded || !validDate(start) || !validDate(end) || start < todayISO() || end <= start) return;
+  if ((Date.parse(end) - Date.parse(start)) / 86400000 > 366) return;
+  if (conflictsWithBooking(start,end)) {
+    $('calendarStatus').textContent='بازهٔ جست‌وجو دیگر آزاد نیست. تاریخ دیگری انتخاب کنید.';
+    return;
+  }
+  $('checkIn').value = start;
+  $('checkOut').value = end;
+  selecting = 'checkin';
+  const month = jalaliParts(dateFromISO(start));
+  calendarYear = month.year;
+  calendarMonth = month.month;
+  updateSelectedDates();
+  renderCalendar();
+}
+
+async function loadCancellationPolicy(propertyId) {
+  const target = $('cancellation-policy-text');
+  try {
+    const {data, error} = await afraSupabase.from('afra_property_specs')
+      .select('cancellation_policy').eq('property_id', propertyId).maybeSingle();
+    if (error) throw error;
+    const policy = data?.cancellation_policy;
+    target.textContent = typeof policy === 'string' && policy.trim()
+      ? policy.trim()
+      : 'شرایط اختصاصی ثبت نشده است. پیش از پرداخت از پشتیبانی استعلام کنید.';
+  } catch (_) {
+    target.textContent = 'شرایط لغو دریافت نشد. پیش از پرداخت از پشتیبانی استعلام کنید.';
+  }
+}
+
 function renderProperty(p,images){
   currentProperty=p;
   document.title=(p.title||'جزئیات اقامتگاه')+' | افرا سفر';
+  syncPropertyMetadata(p);
   $('propertyTitle').textContent=p.title||'اقامتگاه';
   $('propertyLocation').textContent='⌖ '+(p.location||'موقعیت با هماهنگی میزبان');
   $('propertyCapacity').textContent=p.capacity?faNumber(Number(p.capacity))+' نفر':'قابل استعلام';
@@ -1031,6 +1026,31 @@ function renderProperty(p,images){
   $('propertyLayout').hidden=false;
 }
 
+function syncPropertyMetadata(p){
+  const description=String(p.description||[p.title,p.location,'مشاهده تصاویر، ظرفیت و شرایط درخواست رزرو در افرا سفر'].filter(Boolean).join('؛ ')).replace(/\s+/g,' ').trim().slice(0,170);
+  const setMeta=(attribute,key,value)=>{
+    let node=document.head.querySelector('meta['+attribute+'="'+key+'"]');
+    if(!node){node=document.createElement('meta');node.setAttribute(attribute,key);document.head.appendChild(node);}
+    node.setAttribute('content',value);
+  };
+  setMeta('name','description',description);
+  setMeta('property','og:title',document.title);
+  setMeta('property','og:description',description);
+  setMeta('property','og:type','website');
+  const configuredOrigin=document.head.querySelector('meta[name="afra:site-origin"]')?.content;
+  if(configuredOrigin&&p.id){
+    try{
+      const origin=new URL(configuredOrigin);
+      if(origin.protocol==='https:'&&!origin.username&&!origin.password){
+        const url=new URL('property.html',origin.origin+'/');url.searchParams.set('id',String(p.id));
+        let canonical=document.head.querySelector('link[rel="canonical"]');
+        if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}
+        canonical.href=url.href;setMeta('property','og:url',url.href);
+      }
+    }catch(_){ /* Leave the canonical unset until the real domain is configured. */ }
+  }
+}
+
 function showError(message){
   $('pageState').textContent=message;
   $('pageState').hidden=false;
@@ -1039,8 +1059,9 @@ function showError(message){
 
 loadProperty();
 </script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-reservation-flow.js?v=scenario-1"></script>
+<script defer src="afra-platform.js?v=scenario-20261125"></script>
 <script defer src="afra-header.js?v=header20261119"></script>
 </body>
 </html>

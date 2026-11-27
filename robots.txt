@@ -1,9 +1,8 @@
+# Private HTML pages carry noindex so crawlers can read that directive.
+# Access to personal data is enforced by authentication and database policies.
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /admin-
-Disallow: /guest-dashboard.html
-Disallow: /owner-dashboard.html
-Disallow: /wallet.html
-Disallow: /auth.html
-Disallow: /payment.html
+Disallow: /qa/
+Disallow: /database/
+Disallow: /tools/
+Disallow: /.vscode/

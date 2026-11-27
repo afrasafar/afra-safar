@@ -29,12 +29,18 @@ html body .maplibregl-ctrl-group{border-radius:13px;overflow:hidden;background:v
 html body .maplibregl-ctrl-group button{box-shadow:none!important;border-radius:0!important;width:40px;height:40px}
 html body .maplibregl-popup-content{background:var(--afra-surface)!important;color:var(--afra-ui-ink)!important;border-radius:16px;padding:16px;direction:rtl;max-height:280px;overflow:auto}
 html body .maplibregl-popup-tip{border-top-color:var(--afra-surface)!important}
-html body .maplibregl-ctrl-attrib{background:rgba(255,255,255,.9)!important;color:#163832!important;font-size:10px}
-html body .maplibregl-ctrl-attrib a{color:#163832!important}
+html body .maplibregl-ctrl-attrib{background:rgba(255,255,255,.9)!important;color:#16213e!important;font-size:10px}
+html body .maplibregl-ctrl-attrib a{color:#16213e!important}
 html body .afra-map-point{width:auto;min-width:40px;min-height:40px;padding:7px 11px;border-radius:100px;background:var(--afra-paper)!important;color:var(--afra-night)!important;border:2px solid var(--afra-forest)!important;box-shadow:0 5px 16px #051f2055!important;font-weight:800;cursor:pointer}
 html body .afra-map-point.is-approx{border-style:dashed!important}
 .afra-map-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;direction:rtl}
-.afra-map-toolbar button{min-height:40px}
+.afra-map-toolbar button{min-height:44px}
+.afra-map-location-status{margin:0 0 8px;color:var(--afra-ui-ink);font-size:13px}
+.afra-map-location-status:empty{margin:0}
+.afra-map-my-position{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#1684e9;box-shadow:0 0 0 5px rgba(22,132,233,.28),0 2px 6px #0007;pointer-events:none}
+html[data-afra-theme] body .ap-map button.afra-map-point{background:#ffd700!important;color:#0f0f23!important;border-color:#ffed4e!important;white-space:nowrap}
+html[data-afra-theme] body .ap-map button.afra-map-point.is-approx{border-color:#b7791f!important}
+html[data-afra-theme] body .ap-map .ap-map-popup a{color:var(--afra-title,#ffd700)!important}
 .afra-map-alert{position:absolute;bottom:40px;left:12px;right:12px;z-index:5;direction:rtl;background:var(--afra-surface);color:var(--afra-ui-ink);border:1px solid var(--afra-glass-line);padding:12px;border-radius:12px;max-width:440px}
 .afra-map-alert[hidden]{display:none}
 /* 1. The homepage header floats on the hero photograph, with no hard lower edge. */
@@ -48,11 +54,11 @@ html body[data-afra-page='index.html'] .header .header-inner{background:transpar
 html body[data-afra-page='index.html'] .hero .hero-description{
  white-space:nowrap!important;max-width:100%!important;width:max-content!important;min-width:0!important;text-shadow:none!important;
  box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-inline:contain;
- scrollbar-width:thin;scrollbar-color:rgba(218,241,222,.65) transparent;
+ scrollbar-width:thin;scrollbar-color:rgba(243,244,246,.65) transparent;
  background:var(--afra-glass-bg-strong)!important;color:var(--afra-ui-ink)!important;border:1px solid var(--afra-glass-line)!important;
  border-radius:16px!important;padding:10px 16px!important;line-height:1.85!important;
  font-size:clamp(12px,1.12vw,16px)!important;backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);
- box-shadow:0 10px 32px rgba(5,31,32,.16),inset 0 1px rgba(255,255,255,.13)!important;
+ box-shadow:0 10px 32px rgba(15,15,35,.16),inset 0 1px rgba(255,255,255,.13)!important;
 }
 html body[data-afra-page='index.html'] .hero .hero-description br{display:none!important}
 html body[data-afra-page='index.html'] .afra-ref-links{
@@ -64,7 +70,7 @@ html body[data-afra-page='index.html'] .afra-ref-links a{
  display:inline-flex!important;align-items:center!important;min-height:0!important;padding:0!important;border-radius:11px!important;
  color:var(--afra-ui-ink)!important;text-shadow:none!important;white-space:nowrap!important;
 }
-html body[data-afra-page='index.html'] .afra-ref-links a:hover{background:rgba(218,241,222,.15)!important;opacity:1!important}
+html body[data-afra-page='index.html'] .afra-ref-links a:hover{background:rgba(243,244,246,.15)!important;opacity:1!important}
 
 @media(max-width:600px){
  html body .afra-brand-glass{gap:6px!important;padding:6px 8px!important;border-radius:13px!important}

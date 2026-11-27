@@ -1,0 +1,10 @@
+{
+  "public_pages": [
+    "index.html", "about.html", "contact.html", "rules.html", "privacy.html",
+    "faq.html", "categories.html", "cities.html", "regions.html",
+    "villa.html", "cottage.html", "luxury-villa.html", "become-host.html",
+    "reviews.html", "journal-villa.html", "discounts.html", "last-minute.html"
+  ],
+  "dynamic_property_page": "property.html",
+  "needs_business_content": ["contact.html", "rules.html", "privacy.html", "magazine.html", "referrals.html"]
+}

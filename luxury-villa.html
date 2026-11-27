@@ -11,10 +11,6 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
     .luxury-page {
       font-family: "Vazirmatn", sans-serif;
@@ -264,24 +260,27 @@
       }
     }
   </style>
-    <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
+    <link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
     <script defer src="afra-theme.js?v=video20261119"></script>
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=trips-nav-20261125">
+  <link rel="stylesheet" href="afra-mobile-nav.css?v=trips-nav-20261125">
   <script defer src="afra-mobile-nav.js?v=1"></script>
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
 </head>
 
 <body data-afra-page="luxury-villa.html" class="luxury-page">
@@ -412,7 +411,7 @@
       <aside class="luxury-panel luxury-booking">
         <h2>درخواست رزرو</h2>
         <p class="luxury-booking-note">
-          تاریخ اقامت و تعداد نفرات را وارد کن تا پیام درخواست رزرو در تلگرام آماده شود.
+          برای ثبت درخواست رزرو، اقامتگاه را از فهرست سایت انتخاب کن.
         </p>
 
         <form id="luxuryBookingForm">
@@ -440,7 +439,7 @@
           </div>
 
           <button class="luxury-submit" type="submit">
-            آماده‌سازی درخواست در تلگرام
+            جست‌وجوی اقامتگاه‌ها
           </button>
 
           <div class="luxury-message" id="luxuryMessage" role="status"></div>
@@ -497,39 +496,10 @@
       }
     });
 
-    luxuryForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      if (!luxuryCheckin.value || !luxuryCheckout.value) {
-        luxuryMessage.style.display = "block";
-        luxuryMessage.textContent = "لطفاً تاریخ ورود و خروج را انتخاب کن.";
-        return;
-      }
-
-      if (luxuryCheckout.value <= luxuryCheckin.value) {
-        luxuryMessage.style.display = "block";
-        luxuryMessage.textContent = "تاریخ خروج باید بعد از تاریخ ورود باشد.";
-        return;
-      }
-
-      const guests = document.getElementById("luxuryGuests").value;
-
-      const message = [
-        "سلام، برای ویلای لوکس نوشهر درخواست رزرو دارم.",
-        "تاریخ ورود: " + luxuryCheckin.value,
-        "تاریخ خروج: " + luxuryCheckout.value,
-        "تعداد نفرات: " + guests,
-        "لطفاً قیمت، امکانات و خالی بودن تاریخ‌ها را اعلام کنید."
-      ].join("\n");
-      const shareTarget = /^https?:$/.test(window.location.protocol) ? window.location.href : "https://t.me/";
-      const telegramURL = "https://t.me/share/url?url=" + encodeURIComponent(shareTarget) + "&text=" + encodeURIComponent(message);
-
-      luxuryMessage.style.display = "block";
-      luxuryMessage.textContent =
-        "پیام آماده است؛ در تلگرام گفت‌وگوی مقصد را انتخاب و ارسال را تأیید کنید. درخواست تا قبل از تأیید میزبان، رزرو قطعی نیست.";
-
-      window.open(telegramURL, "_blank", "noopener,noreferrer");
-    });
+    luxuryForm.addEventListener("submit", event => {
+          event.preventDefault();
+          location.assign("search.html");
+        });
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
@@ -542,8 +512,8 @@
     }
   </script>
 
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-platform.js?v=scenario-20261125"></script>
 <script defer src="afra-header.js?v=header20261119"></script>
 </body>
 </html>

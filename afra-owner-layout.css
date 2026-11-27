@@ -1,0 +1,21 @@
+/* The outer layout uses the same sidebar, header, buttons and grid as admin-v2. */
+body[data-page="owner"] .page-content { max-width:1600px; min-width:0; }
+body[data-page="owner"] .app-main { min-width:0; }
+body[data-page="owner"] .app-sidebar .brand { text-decoration:none; }
+body[data-page="owner"] .sidebar-profile .profile { min-width:0; }
+body[data-page="owner"] .sidebar-profile small { display:block; }
+body[data-page="owner"] .owner-dashboard .card { padding:1.2rem; border-radius:1rem; }
+body[data-page="owner"] .card .stat { background:transparent !important; border:0; box-shadow:none !important; padding:0; }
+body[data-page="owner"] .stat .stat-icon { display:grid; }
+body[data-page="owner"] .owner-dashboard .stat-label { font-size:.82rem; }
+body[data-page="owner"] .owner-dashboard .section-head h2 { font-size:1.05rem; }
+body[data-page="owner"] .owner-dashboard .panel { margin-bottom:1.5rem; }
+body[data-page="owner"] :is(.owner-properties,#reservationsPanel,#propertyFormPanel) { scroll-margin-top:7rem; }
+body[data-page="owner"] .page-content .btn-sm { min-height:2rem; padding:.35rem .65rem; }
+body[data-page="owner"] .ap-panel { border-radius:1rem; padding:1.2rem; }
+body[data-page="owner"] .sidebar-nav .nav-group-toggle { text-align:start; }
+body[data-page="owner"] .stat-value { overflow-wrap:anywhere; }
+@media(max-width:900px) {
+  body[data-page="owner"].sidebar-open { overflow:hidden; }
+  body[data-page="owner"] .app-sidebar { max-width:calc(100vw - 3.5rem); }
+}

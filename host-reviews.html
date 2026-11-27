@@ -8,35 +8,42 @@
   <title>نظرات میزبان | افرا سفر</title>
   <link rel="icon" href="assets/afra-icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script id="afraThemeBootstrap">(function(){var p='dark';try{var v=localStorage.getItem('afra-theme-preference');if(v==='dark'||v==='light'||v==='auto')p=v;}catch(e){}var d=p==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-afra-theme',d);document.documentElement.setAttribute('data-afra-theme-choice',p);document.documentElement.style.colorScheme=d;})();</script>
-  <link rel="stylesheet" href="afra-theme.css?v=green20261117v2">
-  <link rel="stylesheet" href="afra-platform.css?v=20261104p5">
+  <link rel="stylesheet" href="admin-v2/assets/css/font-awesome.min.css">
+<link rel="stylesheet" href="admin-v2/assets/css/app.css">
+<link rel="stylesheet" href="admin-v2/assets/css/afra-admin-overrides.css">
+<link rel="stylesheet" href="afra-theme.css?v=navy-gold-20261125">
+  <link rel="stylesheet" href="afra-platform.css?v=scenario-20261125">
   <script defer src="afra-theme.js?v=video20261119"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase.js"></script>
-  <script defer src="afra-vector-map.js?v=20261119final7"></script>
-<script defer src="afra-platform.js?v=header20261119"></script>
+  <script defer src="afra-vector-map.js?v=map-location-20261125"></script>
+<script defer src="afra-platform.js?v=owner-layout-1"></script>
   <link rel="stylesheet" href="afra-responsive-cards.css?v=20261105c1">
 <link rel="stylesheet" href="afra-jalali.css?v=20261105j2">
 <script defer src="afra-jalali.js?v=20261105j2"></script>
 
-  <link rel="stylesheet" href="afra-glass-theme.css?v=header20261119">
-<link rel="stylesheet" href="afra-experience.css?v=header20261119">
+  <link rel="stylesheet" href="afra-glass-theme.css?v=navy-gold-20261125">
+<link rel="stylesheet" href="afra-experience.css?v=map-location-20261125">
 <script defer src="afra-experience.js?v=video20261119"></script>
-<link rel="stylesheet" href="afra-frosted.css?v=header20261119">
+<link rel="stylesheet" href="afra-frosted.css?v=navy-gold-20261125">
 <link rel="stylesheet" href="afra-mobile-layout.css?v=header20261119">
-<link rel="stylesheet" href="afra-readable.css?v=header20261119">
+<link rel="stylesheet" href="afra-readable.css?v=navy-gold-20261125">
 <script defer src="afra-icons.js?v=header20261119"></script>
 <link rel="stylesheet" href="afra-header.css?v=header20261119">
 <link rel="stylesheet" href="admin-v2/assets/css/vazirmatn.css?v=video20261119">
-<link rel="stylesheet" href="afra-admin-v2-theme.css?v=adminfull20261120">
+<link rel="stylesheet" href="afra-admin-v2-theme.css?v=navy-text-20261127">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="afra-select.css?v=20261125-owner-edit">
+<link rel="stylesheet" href="afra-owner-layout.css">
+<script defer src="afra-owner-layout.js"></script>
 </head>
-<body data-afra-page="host-reviews.html">
-  <main id="ap-root" data-module="host-reviews" aria-label="نظرات میزبان"></main>
+<body data-page="owner" data-afra-page="host-reviews.html">
+  <button class="menu-button" type="button" aria-label="منوی پنل مالک" aria-controls="owner-sidebar" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+<div class="sidebar-overlay"></div><aside class="app-sidebar" id="owner-sidebar" aria-label="منوی مالک"><a class="brand" href="index.html"><span class="brand-mark"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""></span><span><strong>افراسفر</strong><small>سفر.آرامش.خاطره</small></span></a><nav class="sidebar-nav"><a class="nav-link" href="owner-dashboard.html"><i class="fas fa-tachometer-alt" aria-hidden="true"></i><span>داشبورد</span></a><div class="nav-group"><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="owner-group-0"><i class="fas fa-house-user" aria-hidden="true"></i>اقامتگاه‌ها<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-0" inert><div><a class="nav-link" href="owner-dashboard.html#owner-properties"><span>فهرست اقامتگاه‌ها</span></a><a class="nav-link" href="owner-dashboard.html#new-listing"><span>افزودن اقامتگاه</span></a><a class="nav-link" href="property-settings.html"><span>امکانات اقامتگاه</span></a><a class="nav-link" href="host-calendar.html"><span>تقویم و نرخ‌ها</span></a></div></div></div><div class="nav-group open"><button class="nav-group-toggle" type="button" aria-expanded="true" aria-controls="owner-group-1"><i class="fas fa-calendar-check" aria-hidden="true"></i>رزروها<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-1"><div><a class="nav-link" href="owner-reservations.html"><span>درخواست‌های رزرو</span></a><a class="nav-link" href="messages.html"><span>گفت‌وگوها</span></a><a class="nav-link active" href="host-reviews.html" aria-current="page"><span>نظرات مسافران</span></a></div></div></div><div class="nav-group"><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="owner-group-2"><i class="fas fa-chart-line" aria-hidden="true"></i>امور مالی و آمار<i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button><div class="nav-submenu" id="owner-group-2" inert><div><a class="nav-link" href="host-finance.html"><span>کیف پول و گزارش مالی</span></a><a class="nav-link" href="host-performance.html"><span>آمار عملکرد</span></a></div></div></div></nav><div class="sidebar-profile"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""><span class="profile"><strong>پنل مالک</strong></span></div></aside>
+<div class="app-main"><header class="app-header"><a class="admin-mobile-brand" href="index.html"><img class="afra-admin-leaf" src="images/afra-safar-logo.png" width="36" height="40" alt=""><span><strong>افراسفر</strong><small>سفر.آرامش.خاطره</small></span></a><div class="page-title"><h1>نظرات مسافران</h1><p>مشاهده و پاسخ به نظرات</p></div><div class="header-actions"><a class="btn btn-secondary btn-sm" href="owner-dashboard.html">داشبورد مالک</a></div></header><main class="page-content" id="ap-root" data-module="host-reviews" aria-label="نظرات میزبان"></main></div>
   <noscript>برای استفاده از جست‌وجو و پنل‌های افرا سفر لازم است JavaScript در مرورگر فعال باشد.</noscript>
-<script defer src="afra-header.js?v=header20261119"></script>
+
 </body>
 </html>

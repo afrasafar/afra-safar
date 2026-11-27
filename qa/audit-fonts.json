@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "webfonts/fa-regular-400.woff2",
+    "sha256": "dfdc85f424c91b14d2bb7b0154eab0323affb41b4c2edf5c269d8ca5f4398361",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-regular-400.woff2",
+    "git_blob_sha": "864fb681eab92f096fd37190497a95036c039df1"
+  },
+  {
+    "filename": "webfonts/fa-regular-400.ttf",
+    "sha256": "8c3187ace13a74d503524f8c61fde1dcad00f1a14fd48359370e3fc506d2d278",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-regular-400.ttf",
+    "git_blob_sha": "b901bd0050e606aba1e910d8e2911442859cfa04"
+  },
+  {
+    "filename": "webfonts/fa-brands-400.woff2",
+    "sha256": "d3e8e79177ebf7a840c8647480b6153fdb2df38c229bbdacc9c5de68d588907e",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-brands-400.woff2",
+    "git_blob_sha": "698d98612aa77b8b1cf79757cf849769fac45c77"
+  },
+  {
+    "filename": "webfonts/fa-brands-400.ttf",
+    "sha256": "8c71cf921d588c576e6cb19afcd3c578f00ee88a2d0d6ee0d88140ffbcb58c46",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-brands-400.ttf",
+    "git_blob_sha": "c502c3dde05f7719d98d1dd52d9f7f254b407de9"
+  },
+  {
+    "filename": "webfonts/fa-v4compatibility.woff2",
+    "sha256": "9e9ddd90161a702b69cb1b20ec5571d0b890612450bb9c6c3e8b23077e905471",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-v4compatibility.woff2",
+    "git_blob_sha": "45d171446dc4f5b6255b73e053cd35195ce7c7a4"
+  },
+  {
+    "filename": "webfonts/fa-v4compatibility.ttf",
+    "sha256": "2aa62175e0f1e3bc5936fa284ed7d83f7f7c86fff56c9fdbfe2a8df0a1807406",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/webfonts/fa-v4compatibility.ttf",
+    "git_blob_sha": "fd7a251d636e23f8a51979a18d03c61ac1d23d16"
+  },
+  {
+    "filename": "LICENSE-FONT-AWESOME.txt",
+    "sha256": "e779748dfe75e84f974df3c7bc07f842011a100159158b0f1f49b2f2a5a515cb",
+    "source": "https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/LICENSE.txt",
+    "git_blob_sha": "f31bef92b64e9d493204176354b2d7f83d8d7eae"
+  }
+]

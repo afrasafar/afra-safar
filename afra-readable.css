@@ -1,5 +1,5 @@
 /* Explicit contrast for data, overlays and controls in both shared themes. */
-:root{--afra-readable-ink:#163832;--afra-readable-muted:#3f6355;--afra-dialog-bg:rgba(250,253,250,.96);--afra-control-bg:rgba(245,252,247,.94)}
+:root{--afra-readable-ink:#16213e;--afra-readable-muted:#555f73;--afra-dialog-bg:rgba(250,253,250,.96);--afra-control-bg:rgba(245,252,247,.94)}
 html[data-afra-theme='dark']{--afra-readable-ink:#e4f5e8;--afra-readable-muted:#bad5c2;--afra-dialog-bg:rgba(8,35,31,.96);--afra-control-bg:rgba(15,52,44,.94)}
 html[data-afra-theme] body :is(.afra-card-location,.afra-card-meta,.card-location,.card-features,.ap-stay__meta,.afra-feature-state,.results-count){color:var(--afra-readable-muted)!important;opacity:1!important}
 html[data-afra-theme] body :is(.afra-card-meta,.card-features)>span{color:inherit!important;opacity:1!important}

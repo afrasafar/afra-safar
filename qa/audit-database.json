@@ -1,0 +1,15 @@
+{
+  "migration": "20261120181602",
+  "name": "restrict_reservation_insert_and_match_conversation_property",
+  "applied": true,
+  "verified": {
+    "anon_direct_insert_denied": true,
+    "authenticated_direct_insert_denied": true,
+    "host_status_update_retained": true,
+    "conversation_property_matched": true,
+    "booking_rpc_validation_reached_by_both_roles": true
+  },
+  "production_rows_written": 0,
+  "notifications_sent_by_tests": 0,
+  "test_limit": "No successful real reservation, message or payment was submitted."
+}
